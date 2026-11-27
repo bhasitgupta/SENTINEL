@@ -1,0 +1,27 @@
+# Decision Log
+
+One line per decision: date · decision · why. Claude Code appends here whenever it resolves an ambiguity.
+
+| Date | Decision | Why |
+|------|----------|-----|
+| 2026-11-27 | Single Next.js app for frontend + backend | One deploy for the live link, one Docker image, no CORS, fastest to build |
+| 2026-11-27 | Client-side 16 kHz mono WAV encoding | Predictable input for Sarvam STT; fits the 30 s REST limit at 25 s max |
+| 2026-11-27 | Rules can only raise risk | A scam must never be marked green because of an LLM miss |
+| 2026-11-27 | wa.me and tel: links instead of messaging/telephony APIs | Zero setup and cost; works on every phone |
+| 2026-11-27 | `ttsText` in Devanagari, `say` for display | Hindi voices pronounce Devanagari more naturally |
+| 2026-11-27 | Brand palette Black #000000 · Burgundy #6D001A · White #FFFFFF (dark UI) replaces the blue/off-white tokens in UI_UX_SPEC §1 | Owner's brand theme; risk colours (red/amber/green) stay separate from the brand, always with icon + word, AA contrast on black |
+| 2026-11-27 | Zod 4 instead of Zod 3 | Zod < 4.6.6 has a high-severity advisory (GHSA-mrhx-c7xc-m3w5) |
+| 2026-11-27 | `overrides.postcss ^8.5.34` | Next 15 pins a PostCSS version with high-severity advisories; `npm audit` is now clean |
+| 2026-11-27 | Node 24 in Docker and CI | Node 20 reached end-of-life in April 2026 |
+| 2026-11-27 | Sarvam TTS body uses `language_code` and reads `audios[0]` | Verified against docs.sarvam.ai on 27 Nov (VOICE_PIPELINE showed `target_language_code`) |
+| 2026-11-27 | Default language `hinglish` | Most specified copy is Roman Hinglish and the DB default is `hinglish`; Hindi and English one tap away |
+| 2026-11-27 | Per-request CSP nonce in `middleware.ts` (pages render dynamically) | No `unsafe-inline` scripts; strongest practical XSS protection |
+| 2026-11-27 | Three.js voice orb lazy-loaded (dynamic import), Lenis only on desktop pointers | Keeps home first-load JS at 166 KB (< 200 KB budget); native scroll on phones; both respect reduced motion |
+| 2026-11-27 | Added `/about` story page | Judges and families get the why/how in one scroll; core flow stays one screen |
+| 2026-11-27 | Family contacts mirrored to localStorage; saved locally when Supabase is down | Call/WhatsApp buttons keep working without the DB (NFR-03) |
+| 2026-11-27 | `lib/scam/fallback.ts` and `verdict.ts` are pure (no `server-only`) | Demo fallback verdicts must also render client-side when offline (FR-82) |
+| 2026-11-27 | `DELETE /api/family` implemented | DPDP "delete my data" without waiting for post-hackathon |
+| 2026-11-27 | 4th demo scenario `already_paid` | Demonstrates the 1930 + complaint screen without a mic (E6) |
+| 2026-11-27 | API tests stub `fetch` instead of MSW; no Husky | Fewer dependencies; CI enforces the same checks |
+| 2026-11-27 | Provider config errors return 502 `*_FAILED` (retryable false), never 500 | Client falls back to browser speech / rules cleanly |
+| 2026-11-27 | `docs/ROUND2_BRIEF.md` still empty, so no scope overrides applied | Fill it in; re-check scope against the judging criteria |

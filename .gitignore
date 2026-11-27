@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# next.js / build
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# env files (secrets). Only the example is committed.
+.env
+.env.*
+!.env.example
+
+# logs and OS junk
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# editors and local tooling
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.vercel
+.claude/settings.local.json
+
+# eval output can contain model text
+eval/results*.json

@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.env*
+!.env.example
+playwright-report
+test-results
+coverage
+docs
+tests
+eval
+*.md
