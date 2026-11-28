@@ -33,7 +33,7 @@ Submit by **30 Nov 2026, 11:59 PM IST** (aim for 9 PM). Four deliverables:
 Recording tips: record the phone with screen recording (Android built-in) + mic; record a backup run with demo mode; captions in English; upload to YouTube as **Unlisted** (or Public if required) and test the link logged out.
 
 ## 4. Idea deck (on their theme), 10 slides
-1. **Title**: Sentinel · Pehle Poocho, "A voice guardian you talk to before you pay." Team names (Bhasit: lead designer & developer).
+1. **Title**: Sentinel · Pehle Poocho, "A voice guardian you talk to before you pay."
 2. **The problem**: ₹22,495 crore lost in 2025 · 28.15 lakh complaints · about 7,700 a day · digital arrest, KYC, bijli scams. A one-line story of "Kamla ji".
 3. **Who suffers most**: 60+ and first-time smartphone users in Tier-2/3 India; can't type, panic, alone. Existing tools miss them (Pixel-only Google detection, caller-ID apps).
 4. **The solution**: three screenshots: speak → verdict → family/1930.

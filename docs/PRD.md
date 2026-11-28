@@ -5,7 +5,6 @@
 | **Product** | Sentinel, a voice-first scam guardian |
 | **Version** | 1.0 (hackathon prototype) |
 | **Track** | Everyday access (civic crossover) |
-| **Owner** | Team lead: Arnav Chouksey · Design/Dev: Bhasit Gupta |
 | **Status** | In build, Round 2 (27–30 Nov 2026) |
 
 ## 1. Problem
