@@ -11,3 +11,7 @@ docs
 tests
 eval
 *.md
+android
+ios
+assets
+mobile

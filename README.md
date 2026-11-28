@@ -115,6 +115,8 @@ supabase/       Database migration with row-level security
 tests/          Unit, API, component and end-to-end tests
 eval/           30 labelled scam / genuine cases for live evaluation
 docs/           Product, design and engineering specifications
+android/, ios/  Native app projects (Capacitor)
+mobile/www/     Offline screen bundled into the native app
 ```
 
 ## Quality
@@ -123,6 +125,16 @@ docs/           Product, design and engineering specifications
 - Over 90% line coverage on the scam engine and voice pipeline.
 - A 30-case live evaluation in three languages checks that no scam is ever rated low risk.
 - Continuous integration runs lint, type checks, tests, a production build, end-to-end tests, a Docker build and a secret scan on every push.
+
+## Mobile app (Android and iOS)
+
+Sentinel is built for phones first, and also ships as a native app made with [Capacitor](https://capacitorjs.com):
+
+- **Android** project in `android/`, **iOS** project in `ios/` (app id `app.sentinel.pehlepoocho`).
+- The app opens the live Sentinel service, so every API key stays on the server and nothing secret is inside the app.
+- Microphone permission is requested the first time you tap the mic; tapping 1930 opens the phone dialer and family alerts open WhatsApp.
+- Native icon and splash screen in the Sentinel colours, a status bar that matches the app, and a friendly offline screen with a 1930 call button when there is no internet.
+- Every push builds an installable Android APK in GitHub Actions (`android` workflow, artifact `Sentinel-android-apk`). The iOS project opens in Xcode on a Mac.
 
 ## Deployment
 

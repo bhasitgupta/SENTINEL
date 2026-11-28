@@ -42,6 +42,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: '#000000',
   colorScheme: 'dark',
+  // Draw under notches / system bars (phones, native app); header and footer pad by the safe area.
+  viewportFit: 'cover',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {

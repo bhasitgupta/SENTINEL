@@ -11,6 +11,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "mobile:assets": "node scripts/mobile-assets.mjs",
+    "mobile:sync": "node scripts/mobile-sync.mjs",
+    "mobile:android": "node scripts/mobile-sync.mjs android && npx cap open android",
+    "mobile:ios": "node scripts/mobile-sync.mjs ios && npx cap open ios",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -23,6 +27,11 @@
     "eval:ci": "tsx --conditions=react-server scripts/eval.mts"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4",
     "@fontsource/noto-sans": "5.3.0",
     "@fontsource/noto-sans-devanagari": "5.3.0",
     "@fontsource/tiro-devanagari-hindi": "5.3.0",
@@ -39,6 +48,8 @@
     "postcss": "^8.5.34"
   },
   "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.6.3",
     "@eslint/eslintrc": "^3.3.7",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",

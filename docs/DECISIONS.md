@@ -37,3 +37,5 @@ One line per decision: date · decision · why. Claude Code appends here wheneve
 | 2026-11-28 | STT auto-detects the spoken language (Sarvam `unknown`, Whisper without `language`); Urdu-script or off-language Whisper results retried once with the app language forced; silence hallucinations dropped | Forcing Hindi garbled English speech; older users switch languages mid-call |
 | 2026-11-28 | Conversation follows the spoken language across English vs Hindi/Hinglish (not Hindi vs Hinglish) | Answers in the language the person actually speaks |
 | 2026-11-28 | Sarvam TTS speaker defaults to female `priya`; browser fallback ranks natural female voices and speaks sentence by sentence; with no Hindi voice it reads the Roman text with an English voice | bulbul:v3 default `shubh` is male; the first `hi-IN` browser voice on Windows is robotic |
+| 2026-11-28 | Native Android/iOS apps with Capacitor 8 that load the live web app (server.url) | Keys stay server-only; one codebase; mic, dialer and WhatsApp work through the WebView |
+| 2026-11-28 | Android APK built in GitHub Actions (debug-signed, installable) | No Android SDK on the dev machine; reproducible for judges |

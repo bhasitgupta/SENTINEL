@@ -4,3 +4,7 @@ coverage
 playwright-report
 docs
 package-lock.json
+android
+ios
+assets
+mobile/www/app-url.js

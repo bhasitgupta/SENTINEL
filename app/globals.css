@@ -329,3 +329,11 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* Safe areas: notches, status bar and gesture bar (iPhone, Android edge-to-edge, native app). */
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px));
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px));
+}

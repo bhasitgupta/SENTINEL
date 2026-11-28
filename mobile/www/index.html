@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sentinel</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The native app normally loads the live app directly (server.url); this is only a hand-off. -->
+    <script src="app-url.js"></script>
+    <script>
+      location.replace(window.SENTINEL_APP_URL || 'error.html');
+    </script>
+  </body>
+</html>

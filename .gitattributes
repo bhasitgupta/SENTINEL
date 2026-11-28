@@ -2,3 +2,10 @@
 *.png binary
 *.jpg binary
 *.ico binary
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.jar binary
+*.png binary
+*.jpg binary
+*.ico binary
+gradlew text eol=lf

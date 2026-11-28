@@ -34,7 +34,7 @@ export function TopBar({ back }: { back?: boolean }): ReactNode {
   const { s, lang } = useApp();
   const [langOpen, setLangOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-black/75 backdrop-blur-md">
+    <header className="safe-top sticky top-0 z-30 border-b border-line/70 bg-black/75 backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-black"
@@ -85,7 +85,7 @@ export function TopBar({ back }: { back?: boolean }): ReactNode {
 export function EmergencyFooter(): ReactNode {
   const { s } = useApp();
   return (
-    <footer className="sticky bottom-0 z-20 border-t border-line/70 bg-black/80 backdrop-blur-md">
+    <footer className="safe-bottom sticky bottom-0 z-20 border-t border-line/70 bg-black/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 lg:px-8">
         <span className="text-base text-ink-muted max-[419px]:sr-only">{s.emergency}</span>
         <a
