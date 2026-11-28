@@ -5,6 +5,7 @@ import { useApp } from '@/components/providers/AppProvider';
 import { useConversation } from '@/hooks/useConversation';
 import { useFamily } from '@/hooks/useFamily';
 import { fmt } from '@/lib/i18n/strings';
+import { CHECK_KEY } from '@/lib/native/guard';
 import { VoiceOrb, type OrbMode } from '@/components/visual/VoiceOrb';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Misc';
@@ -86,6 +87,21 @@ export function TalkFlow(): ReactNode {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [showMic, micVisual, recording, startRecording, stopRecording]);
+
+  // "Ask Sentinel" on a flagged SMS (Protection screen) hands the message over to this screen.
+  const { submitText } = c;
+  useEffect(() => {
+    let text: string | null = null;
+    try {
+      text = sessionStorage.getItem(CHECK_KEY);
+      if (text) sessionStorage.removeItem(CHECK_KEY);
+    } catch {
+      text = null;
+    }
+    if (text) submitText(text);
+    // run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const lastAssistantIdx = turns.map((t) => t.role).lastIndexOf('assistant');
   const awaitingConfirm = phase === 'awaiting_answer' && state.lastStep === 'confirm';

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { AppLanguage } from '@/lib/schemas/common';
 import { AppProvider } from '@/components/providers/AppProvider';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
+import { NativeBoot } from '@/components/providers/NativeBoot';
 // Self-hosted fonts (Fontsource, SIL OFL). Bundled at build time: no request to Google Fonts,
 // so builds are deterministic and visitors' IPs are never sent to a third party.
 import '@fontsource/noto-sans/latin-400.css';
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
       <body>
         <AppProvider initialLang={lang} initialConsent={consent}>
           <SmoothScroll />
+          <NativeBoot />
           {children}
         </AppProvider>
       </body>

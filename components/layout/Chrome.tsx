@@ -2,18 +2,29 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useApp } from '@/components/providers/AppProvider';
 import { Wordmark } from '@/components/brand/Logo';
 import { Icon } from '@/components/ui/Icon';
 import { Sheet } from '@/components/ui/Sheet';
 import { LanguagePicker } from '@/components/onboarding/Onboarding';
 import { LANGUAGE_NAMES } from '@/lib/i18n/strings';
+import { guardCopy } from '@/lib/i18n/guard';
+import { guardAvailable } from '@/lib/native/guard';
 
 const LANG_GLYPH = { hi: 'अ', hinglish: 'Aa', en: 'A' } as const;
 
-function NavLink({ href, children, icon }: { href: string; children: ReactNode; icon?: 'users' }): ReactNode {
-  const active = usePathname() === href;
+function NavLink({
+  href,
+  children,
+  icon,
+}: {
+  href: string;
+  children: ReactNode;
+  icon?: 'users' | 'shield';
+}): ReactNode {
+  // The app bundle uses trailing slashes (/family/); compare without them.
+  const active = (usePathname().replace(/\/+$/, '') || '/') === href;
   return (
     <Link
       href={href}
@@ -33,6 +44,9 @@ function NavLink({ href, children, icon }: { href: string; children: ReactNode; 
 export function TopBar({ back }: { back?: boolean }): ReactNode {
   const { s, lang } = useApp();
   const [langOpen, setLangOpen] = useState(false);
+  // Protection screen exists only in the Android app (SMS and call guard).
+  const [showGuard, setShowGuard] = useState(false);
+  useEffect(() => setShowGuard(guardAvailable()), []);
   return (
     <header className="safe-top sticky top-0 z-30 border-b border-line/70 bg-black/75 backdrop-blur-md">
       <a
@@ -51,7 +65,7 @@ export function TopBar({ back }: { back?: boolean }): ReactNode {
           aria-label={`Sentinel ${s.appLocal}`}
         >
           {back ? <Icon name="back" size={28} className="mr-1 text-ink-muted" /> : null}
-          <Wordmark local={s.appLocal} />
+          <Wordmark local={s.appLocal} compact={showGuard} />
         </Link>
         <div className="flex items-center gap-1 md:gap-2">
           <div className="hidden md:block">
@@ -69,6 +83,11 @@ export function TopBar({ back }: { back?: boolean }): ReactNode {
           >
             <span aria-hidden="true">{LANG_GLYPH[lang]}</span>
           </button>
+          {showGuard ? (
+            <NavLink href="/guard" icon="shield">
+              {guardCopy(lang).nav}
+            </NavLink>
+          ) : null}
           <NavLink href="/family" icon="users">
             {s.familyLink}
           </NavLink>

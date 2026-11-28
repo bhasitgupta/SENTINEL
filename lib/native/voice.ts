@@ -1,8 +1,6 @@
 'use client';
 
 import { Capacitor } from '@capacitor/core';
-import { SpeechRecognition } from '@capacitor-community/speech-recognition';
-import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import type { AppLanguage } from '@/lib/schemas/common';
 
 /**
@@ -26,8 +24,13 @@ export function nativeLocale(lang: AppLanguage): 'en-IN' | 'hi-IN' {
 
 export class NativeVoiceUnavailable extends Error {}
 
+// Loaded on first use: the plugins touch `window` at import time, which would break prerendering.
+const recognizer = async () => (await import('@capacitor-community/speech-recognition')).SpeechRecognition;
+const voice = async () => (await import('@capacitor-community/text-to-speech')).TextToSpeech;
+
 /** Ask for microphone / speech permission once; true when listening is allowed. */
 async function ensureListenPermission(): Promise<boolean> {
+  const SpeechRecognition = await recognizer();
   const { available } = await SpeechRecognition.available();
   if (!available) return false;
   let status = await SpeechRecognition.checkPermissions();
@@ -43,6 +46,7 @@ async function ensureListenPermission(): Promise<boolean> {
 export async function listenOnce(lang: AppLanguage): Promise<string> {
   if (!isNativeApp() || !(await ensureListenPermission())) throw new NativeVoiceUnavailable();
   try {
+    const SpeechRecognition = await recognizer();
     const res = await SpeechRecognition.start({
       language: nativeLocale(lang),
       maxResults: 1,
@@ -58,7 +62,7 @@ export async function listenOnce(lang: AppLanguage): Promise<string> {
 
 export async function stopListening(): Promise<void> {
   try {
-    await SpeechRecognition.stop();
+    await (await recognizer()).stop();
   } catch {
     /* already stopped */
   }
@@ -66,7 +70,9 @@ export async function stopListening(): Promise<void> {
 
 /** Speak with the phone's own voice (natural Google / Apple voices); resolves when finished. */
 export async function speakNative(text: string, lang: AppLanguage): Promise<void> {
-  await TextToSpeech.speak({
+  await (
+    await voice()
+  ).speak({
     text,
     lang: nativeLocale(lang),
     rate: 0.92,
@@ -79,7 +85,8 @@ export async function speakNative(text: string, lang: AppLanguage): Promise<void
 
 export async function stopSpeakingNative(): Promise<void> {
   try {
-    await TextToSpeech.stop();
+    if (!isNativeApp()) return;
+    await (await voice()).stop();
   } catch {
     /* nothing playing */
   }

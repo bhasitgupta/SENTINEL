@@ -29,11 +29,12 @@ export function LogoMark({ size = 40 }: { size?: number }): ReactNode {
   );
 }
 
-export function Wordmark({ local }: { local: string }): ReactNode {
+/** `compact` hides the name on very narrow phones when the top bar carries an extra button. */
+export function Wordmark({ local, compact = false }: { local: string; compact?: boolean }): ReactNode {
   return (
     <span className="flex items-center gap-3">
       <LogoMark size={40} />
-      <span className="flex flex-col leading-none">
+      <span className={`flex flex-col leading-none ${compact ? 'max-[399px]:sr-only' : ''}`}>
         <span className="font-display text-[1.45rem] leading-none tracking-tight">Sentinel</span>
         <span className="mt-1 hidden text-[0.8rem] font-semibold whitespace-nowrap text-brand-300 min-[440px]:block">
           {local}
