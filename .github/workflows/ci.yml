@@ -29,10 +29,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:cov
       - run: npm run build
+      # Full-history scan with the pinned gitleaks CLI (the action fails on a branch's first push).
       - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo"
+          zricethezav/gitleaks:v8.21.2 git /repo --redact --exit-code 1 --no-banner
 
   e2e:
     needs: quality
