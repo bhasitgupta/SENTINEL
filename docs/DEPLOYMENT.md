@@ -34,7 +34,7 @@ APP_URL=http://localhost:3000
 2. vercel.com → Add New Project → import the repo → Framework: Next.js (auto).
 3. Settings → Environment Variables → add all vars for **Production** and **Preview**.
 4. Settings → Functions → region **Mumbai (bom1)** (closest to Sarvam and users).
-5. Deploy. Rename the project so the URL is clean, e.g. `askfirst.vercel.app` (or `askfirst-<team>.vercel.app`).
+5. Deploy. Rename the project so the URL is clean, e.g. `sentinel.vercel.app` (or `sentinel-<team>.vercel.app`).
 6. Verify: `https://<url>/api/health` → `{"status":"ok"}`; run the demo on a phone.
 7. Set repo variable `APP_URL` for the uptime workflow.
 

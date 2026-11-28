@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * AskFirst design tokens. Brand palette: Black #000000 · Burgundy #6D001A · White #FFFFFF.
+ * Sentinel design tokens. Brand palette: Black #000000 · Burgundy #6D001A · White #FFFFFF.
  * Risk colours are separate from the brand so a verdict is never confused with decoration,
  * and every risk also has an icon + a word (colour is never the only signal).
  */

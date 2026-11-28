@@ -1,8 +1,8 @@
-# PRD: AskFirst (Pehle Poocho)
+# PRD: Sentinel (Pehle Poocho)
 
 | | |
 |---|---|
-| **Product** | AskFirst, a voice-first scam guardian |
+| **Product** | Sentinel, a voice-first scam guardian |
 | **Version** | 1.0 (hackathon prototype) |
 | **Track** | Everyday access (civic crossover) |
 | **Owner** | Team lead: Arnav Chouksey · Design/Dev: Bhasit Gupta |

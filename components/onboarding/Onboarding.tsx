@@ -60,7 +60,7 @@ export function ConsentSheet(): ReactNode {
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3">
           <LogoMark size={52} />
-          <p className="text-lg font-semibold text-brand-100">AskFirst · {s.appLocal}</p>
+          <p className="text-lg font-semibold text-brand-100">Sentinel · {s.appLocal}</p>
         </div>
         <ul className="flex flex-col gap-3">
           {s.consentLines.map((line, i) => (

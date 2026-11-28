@@ -3,12 +3,12 @@ import type { AppLanguage, Risk } from '@/lib/schemas/common';
 /** All UI copy (hi / hinglish / en). Components never hardcode user-facing text. */
 
 const hinglish = {
-  appName: 'AskFirst',
+  appName: 'Sentinel',
   appLocal: 'Pehle Poocho',
   tagline: 'Pehle poocho, phir paisa bhejo.',
   skip: 'Seedhe mukhya hisse par jaiye',
 
-  consentTitle: 'Namaste! Main AskFirst hoon.',
+  consentTitle: 'Namaste! Main Sentinel hoon.',
   consentLines: [
     'Aap boliye, hum sunenge aur samjhayenge.',
     'Aapki awaaz save nahi hoti.',
@@ -42,7 +42,7 @@ const hinglish = {
 
   youSaid: 'Aapne kaha',
   sampleTag: 'Sample',
-  assistant: 'AskFirst',
+  assistant: 'Sentinel',
   replay: 'Dobara sunein',
   stop: 'Rokein',
   confirmYes: 'Haan, sahi hai',
@@ -91,7 +91,7 @@ const hinglish = {
   close: 'Band karein',
 
   sampleTitle: 'Sample sunein',
-  sampleSub: 'Bina mic ke dekhiye AskFirst kaise madad karta hai.',
+  sampleSub: 'Bina mic ke dekhiye Sentinel kaise madad karta hai.',
 
   familyTitle: 'Parivaar',
   familySub: 'Zaroorat padne par ek tap mein inhe bataiye.',
@@ -121,7 +121,7 @@ const hinglish = {
   helpfulYes: 'Madadgaar',
   helpfulNo: 'Madadgaar nahi',
 
-  waTitle: 'AskFirst alert',
+  waTitle: 'Sentinel alert',
   waLine1: '{name} ji ko abhi ek {riskWord} call/message aaya.',
   waDefaultName: 'Aapke parivaar',
   waType: 'Type',
@@ -137,11 +137,11 @@ const hinglish = {
 export type UiStrings = typeof hinglish;
 
 const hi: UiStrings = {
-  appName: 'AskFirst',
+  appName: 'Sentinel',
   appLocal: 'पहले पूछो',
   tagline: 'पहले पूछो, फिर पैसा भेजो।',
   skip: 'सीधे मुख्य हिस्से पर जाइए',
-  consentTitle: 'नमस्ते! मैं AskFirst हूँ।',
+  consentTitle: 'नमस्ते! मैं Sentinel हूँ।',
   consentLines: ['आप बोलिए, हम सुनेंगे और समझाएंगे।', 'आपकी आवाज़ सेव नहीं होती।', 'परिवार को तभी बताएंगे जब आप कहेंगे।'],
   consentAccept: 'ठीक है, शुरू करें',
   privacyLink: 'प्राइवेसी की पूरी जानकारी',
@@ -169,7 +169,7 @@ const hi: UiStrings = {
   secondsLeft: '{n} सेकंड बाक़ी',
   youSaid: 'आपने कहा',
   sampleTag: 'सैंपल',
-  assistant: 'AskFirst',
+  assistant: 'Sentinel',
   replay: 'दोबारा सुनें',
   stop: 'रोकें',
   confirmYes: 'हाँ, सही है',
@@ -212,7 +212,7 @@ const hi: UiStrings = {
   send: 'भेजिए',
   close: 'बंद करें',
   sampleTitle: 'सैंपल सुनें',
-  sampleSub: 'बिना माइक के देखिए AskFirst कैसे मदद करता है।',
+  sampleSub: 'बिना माइक के देखिए Sentinel कैसे मदद करता है।',
   familyTitle: 'परिवार',
   familySub: 'ज़रूरत पड़ने पर एक टैप में इन्हें बताइए।',
   yourName: 'आपका नाम',
@@ -240,7 +240,7 @@ const hi: UiStrings = {
   loading: 'लोड हो रहा है…',
   helpfulYes: 'मददगार',
   helpfulNo: 'मददगार नहीं',
-  waTitle: 'AskFirst अलर्ट',
+  waTitle: 'Sentinel अलर्ट',
   waLine1: '{name} जी को अभी एक {riskWord} कॉल/मैसेज आया।',
   waDefaultName: 'आपके परिवार',
   waType: 'प्रकार',
@@ -254,11 +254,11 @@ const hi: UiStrings = {
 };
 
 const en: UiStrings = {
-  appName: 'AskFirst',
+  appName: 'Sentinel',
   appLocal: 'Pehle Poocho',
   tagline: 'Ask first, then pay.',
   skip: 'Skip to main content',
-  consentTitle: "Hello! I'm AskFirst.",
+  consentTitle: "Hello! I'm Sentinel.",
   consentLines: [
     'You speak, we listen and explain.',
     'Your voice is never saved.',
@@ -290,7 +290,7 @@ const en: UiStrings = {
   secondsLeft: '{n} seconds left',
   youSaid: 'You said',
   sampleTag: 'Sample',
-  assistant: 'AskFirst',
+  assistant: 'Sentinel',
   replay: 'Hear again',
   stop: 'Stop',
   confirmYes: "Yes, that's right",
@@ -334,7 +334,7 @@ const en: UiStrings = {
   send: 'Send',
   close: 'Close',
   sampleTitle: 'Try a sample',
-  sampleSub: 'See how AskFirst helps, without a microphone.',
+  sampleSub: 'See how Sentinel helps, without a microphone.',
   familyTitle: 'Family',
   familySub: 'Reach them in one tap when it matters.',
   yourName: 'Your name',
@@ -362,7 +362,7 @@ const en: UiStrings = {
   loading: 'Loading…',
   helpfulYes: 'Helpful',
   helpfulNo: 'Not helpful',
-  waTitle: 'AskFirst alert',
+  waTitle: 'Sentinel alert',
   waLine1: '{name} just received a {riskWord} call/message.',
   waDefaultName: 'Your family member',
   waType: 'Type',

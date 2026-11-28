@@ -29,7 +29,7 @@ const PROCESSORS =
 
 const hinglish: PageCopy = {
   privacyTitle: 'Aapki privacy',
-  privacyIntro: 'AskFirst dhokhe se bachane ke liye bana hai. Isliye hum aapka data kam se kam rakhte hain.',
+  privacyIntro: 'Sentinel dhokhe se bachane ke liye bana hai. Isliye hum aapka data kam se kam rakhte hain.',
   privacy: [
     {
       title: 'Awaaz',
@@ -56,7 +56,7 @@ const hinglish: PageCopy = {
   aboutEyebrow: 'India Runs on Voice',
   aboutTitle: 'Paise bhejne se pehle, bas pooch lijiye.',
   aboutLead:
-    'AskFirst ek awaaz wala saathi hai. Ajeeb call ya message aaye, toh bas boliye. Kuch second mein saaf jawab, ek kaam, aur parivaar tak ek tap.',
+    'Sentinel ek awaaz wala saathi hai. Ajeeb call ya message aaye, toh bas boliye. Kuch second mein saaf jawab, ek kaam, aur parivaar tak ek tap.',
   aboutCta: 'Abhi poochiye',
   stats: [
     { value: '₹22,495 cr', label: '2025 mein cyber fraud se nuksaan' },
@@ -72,7 +72,7 @@ const hinglish: PageCopy = {
     },
     {
       title: '2. Suniye',
-      body: 'AskFirst samajhkar ek-do sawaal poochta hai, phir aapki baat dohrakar pakka karta hai.',
+      body: 'Sentinel samajhkar ek-do sawaal poochta hai, phir aapki baat dohrakar pakka karta hai.',
     },
     {
       title: '3. Bachiye',
@@ -99,7 +99,7 @@ const hinglish: PageCopy = {
 
 const hi: PageCopy = {
   privacyTitle: 'आपकी प्राइवेसी',
-  privacyIntro: 'AskFirst धोखे से बचाने के लिए बना है। इसलिए हम आपका डेटा कम से कम रखते हैं।',
+  privacyIntro: 'Sentinel धोखे से बचाने के लिए बना है। इसलिए हम आपका डेटा कम से कम रखते हैं।',
   privacy: [
     {
       title: 'आवाज़',
@@ -117,7 +117,7 @@ const hi: PageCopy = {
   aboutEyebrow: 'India Runs on Voice',
   aboutTitle: 'पैसे भेजने से पहले, बस पूछ लीजिए।',
   aboutLead:
-    'AskFirst एक आवाज़ वाला साथी है। अजीब कॉल या मैसेज आए, तो बस बोलिए। कुछ सेकंड में साफ़ जवाब, एक काम, और परिवार तक एक टैप।',
+    'Sentinel एक आवाज़ वाला साथी है। अजीब कॉल या मैसेज आए, तो बस बोलिए। कुछ सेकंड में साफ़ जवाब, एक काम, और परिवार तक एक टैप।',
   aboutCta: 'अभी पूछिए',
   stats: [
     { value: '₹22,495 करोड़', label: '2025 में साइबर धोखे से नुक़सान' },
@@ -128,7 +128,7 @@ const hi: PageCopy = {
   stepsTitle: 'तीन क़दम',
   steps: [
     { title: '1. बोलिए', body: 'बड़े बटन को दबाइए और अपनी भाषा में बताइए क्या हुआ।' },
-    { title: '2. सुनिए', body: 'AskFirst समझकर एक-दो सवाल पूछता है, फिर आपकी बात दोहराकर पक्का करता है।' },
+    { title: '2. सुनिए', body: 'Sentinel समझकर एक-दो सवाल पूछता है, फिर आपकी बात दोहराकर पक्का करता है।' },
     { title: '3. बचिए', body: 'साफ़ फ़ैसला, एक काम, परिवार को एक टैप में अलर्ट, और ज़रूरत हो तो 1930 पर सीधा कॉल।' },
   ],
   safetyTitle: 'सुरक्षा पहले',
@@ -145,7 +145,7 @@ const hi: PageCopy = {
 
 const en: PageCopy = {
   privacyTitle: 'Your privacy',
-  privacyIntro: 'AskFirst exists to protect you from fraud, so it keeps as little of your data as possible.',
+  privacyIntro: 'Sentinel exists to protect you from fraud, so it keeps as little of your data as possible.',
   privacy: [
     { title: 'Voice', body: 'Your voice is never stored. It is sent once to be understood, then discarded.' },
     {
@@ -169,7 +169,7 @@ const en: PageCopy = {
   aboutEyebrow: 'India Runs on Voice',
   aboutTitle: 'Before you send money, just ask.',
   aboutLead:
-    'AskFirst is a voice companion. When a call or message feels strange, just speak. In seconds you get a clear answer, one action, and your family one tap away.',
+    'Sentinel is a voice companion. When a call or message feels strange, just speak. In seconds you get a clear answer, one action, and your family one tap away.',
   aboutCta: 'Ask now',
   stats: [
     { value: '₹22,495 cr', label: 'lost to cyber fraud in 2025' },
@@ -182,7 +182,7 @@ const en: PageCopy = {
     { title: '1. Speak', body: 'Tap the big button and say what happened, in Hindi, Hinglish or English.' },
     {
       title: '2. Listen',
-      body: 'AskFirst asks a question or two, then reads back the key facts to confirm.',
+      body: 'Sentinel asks a question or two, then reads back the key facts to confirm.',
     },
     {
       title: '3. Stay safe',

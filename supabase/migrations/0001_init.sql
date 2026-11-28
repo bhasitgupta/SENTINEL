@@ -1,4 +1,4 @@
--- AskFirst: initial schema (docs/DATABASE.md).
+-- Sentinel: initial schema (docs/DATABASE.md).
 -- Stores the minimum: no audio, no transcripts. All access goes through server route handlers
 -- using the service role key. RLS is ON with NO policies, so anon/authenticated can read nothing.
 
@@ -90,7 +90,7 @@ revoke all on function public.replace_family(uuid, text, text, jsonb) from publi
 grant execute on function public.replace_family(uuid, text, text, jsonb) to service_role;
 
 -- Retention (90 days). Run manually or from a Supabase scheduled job (pg_cron):
---   select cron.schedule('askfirst-retention', '0 3 * * *', $$select public.purge_old_checks()$$);
+--   select cron.schedule('sentinel-retention', '0 3 * * *', $$select public.purge_old_checks()$$);
 create or replace function public.purge_old_checks() returns integer
 language sql
 security definer

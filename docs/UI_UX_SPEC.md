@@ -34,7 +34,7 @@ Designed for **Kamla ji, 67**: weak eyesight, shaky hands, Hindi-first, frighten
 ## 2. Screens
 
 ### S0 Consent (first visit)
-- Logo + "AskFirst · Pehle Poocho".
+- Logo + "Sentinel · Pehle Poocho".
 - Three short lines with icons:
   1. 🎤 "Aap boliye, hum sunenge aur samjhayenge."
   2. 🔒 "Aapki awaaz save nahi hoti."
@@ -96,7 +96,7 @@ Designed for **Kamla ji, 67**: weak eyesight, shaky hands, Hindi-first, frighten
 ## 4. WhatsApp family alert template (`lib/client/whatsapp.ts`)
 
 ```
-⚠️ AskFirst alert
+⚠️ Sentinel alert
 {name} ji ko abhi ek {riskWord} call/message aaya.
 Type: {patternLabel}
 Kya hua: {summary}
@@ -119,6 +119,6 @@ URL: `https://wa.me/{phoneWithoutPlus}?text={encodeURIComponent(msg)}`. After op
 - [ ] TalkBack reads the verdict in order: risk, pattern, text, action.
 
 ## 7. Visual identity (for deck and video)
-- Name: **AskFirst**, tagline "Pehle poocho, phir paisa bhejo."
-- Logo: a speech bubble with a shield inside, brand blue.
+- Name: **Sentinel**, tagline "Pehle poocho, phir paisa bhejo."
+- Logo: a burgundy shield guarding a white voice waveform (see `lib/brandMark.ts`, `public/logo.svg`).
 - Illustration style: flat, warm, older Indian characters (no stock photos of real people).

@@ -1,4 +1,6 @@
-# AskFirst · Pehle Poocho
+<p align="center"><img src="public/logo.svg" width="96" height="96" alt="Sentinel logo"></p>
+
+# Sentinel · Pehle Poocho
 
 > A voice guardian that older people in India talk to **before they pay** a suspicious caller.
 > Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2.
@@ -79,7 +81,7 @@ cp .env.example .env.local   # optional: without keys the rule engine still work
 docker compose up --build    # http://localhost:3000
 ```
 
-Multi-stage `node:24-alpine` image, Next.js standalone output, non-root user, read-only filesystem, all Linux capabilities dropped, health check on `/api/health`. Plain Docker: `docker build -t askfirst .` then `docker run -p 3000:3000 --env-file .env.local askfirst`.
+Multi-stage `node:24-alpine` image, Next.js standalone output, non-root user, read-only filesystem, all Linux capabilities dropped, health check on `/api/health`. Plain Docker: `docker build -t sentinel .` then `docker run -p 3000:3000 --env-file .env.local sentinel`.
 
 ### Vercel
 

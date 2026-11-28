@@ -18,4 +18,4 @@
 - Idea deck (template/theme link?):
 
 ## Our fit
-<!-- 3–5 bullets: how AskFirst answers the brief, and what we must add or change -->
+<!-- 3–5 bullets: how Sentinel answers the brief, and what we must add or change -->

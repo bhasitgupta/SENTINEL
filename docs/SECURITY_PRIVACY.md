@@ -1,6 +1,6 @@
 # Security and Privacy
 
-AskFirst protects people from fraud, so it must never become a privacy risk itself. Design aligned with India's **Digital Personal Data Protection (DPDP) Act 2023** and DPDP Rules 2025 (phasing in; penalties up to ₹250 crore per breach).
+Sentinel protects people from fraud, so it must never become a privacy risk itself. Design aligned with India's **Digital Personal Data Protection (DPDP) Act 2023** and DPDP Rules 2025 (phasing in; penalties up to ₹250 crore per breach).
 
 ## 1. Data inventory
 

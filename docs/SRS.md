@@ -1,11 +1,11 @@
-# SRS: Software Requirements Specification, AskFirst v1.0
+# SRS: Software Requirements Specification, Sentinel v1.0
 
 Follows a lightweight IEEE 830 structure. Every requirement has an ID so tests (TEST_PLAN.md) and tasks (IMPLEMENTATION_PLAN.md) can trace back to it.
 
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document defines the functional and non-functional requirements of the AskFirst prototype: a mobile-first web app where a user describes a suspicious call by voice and receives a spoken scam-risk verdict with one action.
+This document defines the functional and non-functional requirements of the Sentinel prototype: a mobile-first web app where a user describes a suspicious call by voice and receives a spoken scam-risk verdict with one action.
 
 ### 1.2 Scope
 In scope: web client (PWA), backend API routes, speech-to-text, LLM analysis, rule-based safety net, text-to-speech, family contacts, check history, complaint summary, demo mode.

@@ -1,6 +1,6 @@
 # CLAUDE.md: Instructions for the coding agent
 
-You are building **AskFirst (Pehle Poocho)**, a voice-first scam guardian for older people in India. It's a hackathon prototype with a hard deadline (**30 Nov 2026, 11:59 PM IST**), but it must be reliable, safe and clean, because judges will read the code and use the live link.
+You are building **Sentinel (Pehle Poocho)**, a voice-first scam guardian for older people in India. It's a hackathon prototype with a hard deadline (**30 Nov 2026, 11:59 PM IST**), but it must be reliable, safe and clean, because judges will read the code and use the live link.
 
 ## Read first (in this order)
 1. `docs/PRD.md` → `docs/SRS.md` → `docs/TRD.md`

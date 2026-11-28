@@ -5,8 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: askfirst:latest
-    container_name: askfirst
+    image: sentinel:latest
+    container_name: sentinel
     ports:
       - '3000:3000'
     env_file:

@@ -30,3 +30,5 @@ One line per decision: date · decision · why. Claude Code appends here wheneve
 | 2026-11-27 | Groq as LLM (`openai/gpt-oss-120b`, reasoning low) and Groq Whisper `whisper-large-v3` as STT; Sarvam optional, each STT falls back to the other | Owner supplied a Groq key; one provider covers LLM + STT, ~1 s responses; fetch only, no groq-sdk |
 | 2026-11-27 | Hinglish Whisper calls use `language=hi` + a Roman Hinglish prompt | Whisper has no Hinglish code; the rule engine already normalises Devanagari |
 | 2026-11-27 | Free-tier 8K tokens/min: LLM 429 falls back to the rule engine (never low); eval gets `EVAL_DELAY_MS` / `EVAL_LIMIT` | Demo keeps working under rate limits; eval can run on a free key |
+| 2026-11-28 | Product renamed AskFirst to Sentinel; "Pehle Poocho" kept as the Hindi tagline | Owner choice |
+| 2026-11-28 | New mark: burgundy shield guarding a white voice waveform (lib/brandMark.ts shared by logo, favicon, PWA icons) | One geometry source; reads at 16 px; says "guard" and "voice" at once |

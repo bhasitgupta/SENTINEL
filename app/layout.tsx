@@ -32,12 +32,12 @@ const appUrl = process.env.APP_URL?.startsWith('http') ? process.env.APP_URL : '
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
-  title: { default: 'AskFirst · Pehle Poocho', template: '%s · AskFirst' },
+  title: { default: 'Sentinel · Pehle Poocho', template: '%s · Sentinel' },
   description:
     'A voice guardian older people in India talk to before they pay a suspicious caller. Pehle poocho, phir paisa bhejo.',
-  applicationName: 'AskFirst',
+  applicationName: 'Sentinel',
   openGraph: {
-    title: 'AskFirst · Pehle Poocho',
+    title: 'Sentinel · Pehle Poocho',
     description:
       'Before you send money, just ask. A voice-first scam guardian in Hindi, Hinglish and English.',
     type: 'website',

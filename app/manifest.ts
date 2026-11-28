@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'AskFirst · Pehle Poocho',
-    short_name: 'AskFirst',
+    name: 'Sentinel · Pehle Poocho',
+    short_name: 'Sentinel',
     description: 'Ask before you pay. A voice-first scam guardian in Hindi, Hinglish and English.',
     start_url: '/',
     scope: '/',

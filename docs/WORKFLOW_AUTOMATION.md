@@ -78,7 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build Docker image (proves the Docker template works)
-        run: docker build -t askfirst:ci .
+        run: docker build -t sentinel:ci .
 ```
 
 ## 3. Uptime watchdog: `.github/workflows/uptime.yml`

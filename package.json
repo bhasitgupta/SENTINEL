@@ -1,8 +1,8 @@
 {
-  "name": "askfirst",
+  "name": "sentinel",
   "version": "1.0.0",
   "private": true,
-  "description": "AskFirst (Pehle Poocho): a voice-first scam guardian for older people in India",
+  "description": "Sentinel (Pehle Poocho): a voice-first scam guardian for older people in India",
   "engines": {
     "node": ">=20"
   },

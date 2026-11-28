@@ -22,18 +22,18 @@ Submit by **30 Nov 2026, 11:59 PM IST** (aim for 9 PM). Four deliverables:
 | Time | Shot | Voiceover (Hinglish/English) |
 |------|------|------------------------------|
 | 0:00–0:15 | Phone screen, a "CBI officer" WhatsApp call notification | "Har din India mein hazaaron log aise calls par paise bhej dete hain. 2025 mein ₹22,495 crore gaye." |
-| 0:15–0:30 | Title card: AskFirst · Pehle Poocho | "AskFirst ek voice guardian hai. Paise bhejne se pehle, bas usse poochiye." |
+| 0:15–0:30 | Title card: Sentinel · Pehle Poocho | "Sentinel ek voice guardian hai. Paise bhejne se pehle, bas usse poochiye." |
 | 0:30–1:30 | **Live demo on a real phone:** tap mic, speak in Hindi about the digital-arrest call → follow-up → read-back → red verdict spoken aloud | Let the app speak. Minimal voiceover. |
 | 1:30–1:50 | Tap "Parivaar ko batayein" → WhatsApp opens with the alert | "Ek tap mein parivaar ko pata chal jaata hai." |
 | 1:50–2:10 | "Maine paise bhej diye" → 1930 + complaint summary | "Agar paise chale gaye, toh turant 1930 aur complaint tayyar." |
 | 2:10–2:30 | Architecture diagram + "built by voice with Wispr Flow" clip of dictating to Claude Code | "Sarvam speech AI, an LLM with a rule-based safety net that never marks a scam safe." |
 | 2:30–2:50 | Impact + roadmap: WhatsApp bot, missed-call line, bank partnerships | "Next: feature phones via missed call, and banks to protect every senior customer." |
-| 2:50–3:00 | Live link + team | "AskFirst. Pehle poocho, phir paisa bhejo." |
+| 2:50–3:00 | Live link + team | "Sentinel. Pehle poocho, phir paisa bhejo." |
 
 Recording tips: record the phone with screen recording (Android built-in) + mic; record a backup run with demo mode; captions in English; upload to YouTube as **Unlisted** (or Public if required) and test the link logged out.
 
 ## 4. Idea deck (on their theme), 10 slides
-1. **Title**: AskFirst · Pehle Poocho, "A voice guardian you talk to before you pay." Team names (Bhasit: lead designer & developer).
+1. **Title**: Sentinel · Pehle Poocho, "A voice guardian you talk to before you pay." Team names (Bhasit: lead designer & developer).
 2. **The problem**: ₹22,495 crore lost in 2025 · 28.15 lakh complaints · about 7,700 a day · digital arrest, KYC, bijli scams. A one-line story of "Kamla ji".
 3. **Who suffers most**: 60+ and first-time smartphone users in Tier-2/3 India; can't type, panic, alone. Existing tools miss them (Pixel-only Google detection, caller-ID apps).
 4. **The solution**: three screenshots: speak → verdict → family/1930.

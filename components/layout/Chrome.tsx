@@ -43,12 +43,12 @@ export function TopBar({ back }: { back?: boolean }): ReactNode {
       </a>
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 lg:px-8"
-        aria-label="AskFirst"
+        aria-label="Sentinel"
       >
         <Link
           href="/"
           className="flex min-h-[2.8rem] items-center rounded-xl"
-          aria-label={`AskFirst ${s.appLocal}`}
+          aria-label={`Sentinel ${s.appLocal}`}
         >
           {back ? <Icon name="back" size={28} className="mr-1 text-ink-muted" /> : null}
           <Wordmark local={s.appLocal} />

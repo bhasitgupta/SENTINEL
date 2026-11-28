@@ -1,4 +1,4 @@
-# TRD: Technical Requirements and Design, AskFirst v1.0
+# TRD: Technical Requirements and Design, Sentinel v1.0
 
 ## 1. Architecture overview
 
@@ -120,7 +120,7 @@ All API errors return `{ error: { code, message, retryable } }` (see API_SPEC.md
 | `SUPABASE_URL` | no* | | *Needed for family/history |
 | `SUPABASE_SERVICE_ROLE_KEY` | no* | | Server only |
 | `RATE_LIMIT_PER_MIN` | no | `30` | |
-| `APP_URL` | no | `https://askfirst.vercel.app` | For uptime check and OG tags |
+| `APP_URL` | no | `https://sentinel.vercel.app` | For uptime check and OG tags |
 | `LOG_LEVEL` | no | `info` | |
 
 Validate all env vars at startup in `lib/env.ts` with Zod. Fail fast on missing required vars.
