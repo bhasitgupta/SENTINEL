@@ -4,7 +4,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppLanguage, DemoScenarioId } from '@/lib/schemas/common';
 import type { AnalyzeResponse, VerdictResponse } from '@/lib/schemas/analyze';
 import { api, ClientApiError } from '@/lib/client/api';
-import { buildAnalyzeRequest, initialState, reducer, type Action, type ConvState, type Spoken } from '@/lib/client/conversation';
+import {
+  buildAnalyzeRequest,
+  initialState,
+  reducer,
+  type Action,
+  type ConvState,
+  type Spoken,
+} from '@/lib/client/conversation';
 import { classifyYesNo } from '@/lib/scam/intent';
 import { getScenario, getScenarioFallback } from '@/lib/demo/scenarios';
 import { FIXED_PROMPTS, ttsForm, type FixedPromptKey } from '@/lib/i18n/prompts';
@@ -48,7 +55,9 @@ function errorCode(e: unknown): { code: string; retryable: boolean } {
 /** Orchestrates talk → transcript → analyze → speak (FRONTEND_STRUCTURE: useConversation). */
 export function useConversation(language: AppLanguage): Conversation {
   const player = useAudioPlayer();
-  const [state, setState] = useState<ConvState>(() => initialState('00000000-0000-4000-8000-000000000000', language));
+  const [state, setState] = useState<ConvState>(() =>
+    initialState('00000000-0000-4000-8000-000000000000', language),
+  );
   const ref = useRef(state);
   const gen = useRef(0);
   const retryRef = useRef<(() => void) | null>(null);
@@ -61,7 +70,10 @@ export function useConversation(language: AppLanguage): Conversation {
   }, []);
 
   const fixed = useCallback(
-    (key: FixedPromptKey): Spoken => ({ say: FIXED_PROMPTS[key][ref.current.language], tts: ttsForm(FIXED_PROMPTS[key], ref.current.language) }),
+    (key: FixedPromptKey): Spoken => ({
+      say: FIXED_PROMPTS[key][ref.current.language],
+      tts: ttsForm(FIXED_PROMPTS[key], ref.current.language),
+    }),
     [],
   );
 
@@ -79,24 +91,27 @@ export function useConversation(language: AppLanguage): Conversation {
     [player],
   );
 
-  const saveCheck = useCallback((res: VerdictResponse): void => {
-    const s = ref.current;
-    void api
-      .saveCheck({
-        checkId: s.checkId,
-        language: s.language,
-        pattern: res.verdict.pattern,
-        risk: res.verdict.risk,
-        alreadyPaid: res.verdict.alreadyPaid,
-        familyAlerted: false,
-        summary: res.verdict.summary,
-        source: res.source,
-        turnCount: s.turns.length,
-        latencyMs: s.startedAt ? Math.min(600_000, Date.now() - s.startedAt) : undefined,
-      })
-      .then((r) => dispatch({ type: 'CHECK_SAVED', id: r.id }))
-      .catch(() => undefined); // history is optional (NFR-03)
-  }, [dispatch]);
+  const saveCheck = useCallback(
+    (res: VerdictResponse): void => {
+      const s = ref.current;
+      void api
+        .saveCheck({
+          checkId: s.checkId,
+          language: s.language,
+          pattern: res.verdict.pattern,
+          risk: res.verdict.risk,
+          alreadyPaid: res.verdict.alreadyPaid,
+          familyAlerted: false,
+          summary: res.verdict.summary,
+          source: res.source,
+          turnCount: s.turns.length,
+          latencyMs: s.startedAt ? Math.min(600_000, Date.now() - s.startedAt) : undefined,
+        })
+        .then((r) => dispatch({ type: 'CHECK_SAVED', id: r.id }))
+        .catch(() => undefined); // history is optional (NFR-03)
+    },
+    [dispatch],
+  );
 
   // Forward refs break the mutual recursion between analyze → demo auto-answer → handleUserText.
   const handleUserTextRef = useRef<(text: string, sample?: boolean) => void>(() => undefined);
@@ -138,7 +153,9 @@ export function useConversation(language: AppLanguage): Conversation {
       const answer =
         res.step === 'confirm'
           ? sc.confirmAnswer[cur.language]
-          : (sc.followUpAnswers[Math.max(0, cur.followUpsAsked - 1)] ?? sc.followUpAnswers.at(-1) ?? sc.confirmAnswer)[cur.language];
+          : (sc.followUpAnswers[Math.max(0, cur.followUpsAsked - 1)] ??
+              sc.followUpAnswers.at(-1) ??
+              sc.confirmAnswer)[cur.language];
       demoTimer.current = window.setTimeout(() => {
         if (g === gen.current) handleUserTextRef.current(answer, true);
       }, DEMO_ANSWER_DELAY);
@@ -215,7 +232,13 @@ export function useConversation(language: AppLanguage): Conversation {
       player.stop();
       recorder.cancel();
       setLive('');
-      dispatch({ type: 'RESET', checkId: crypto.randomUUID(), language: ref.current.language, demoScenarioId, now: Date.now() });
+      dispatch({
+        type: 'RESET',
+        checkId: crypto.randomUUID(),
+        language: ref.current.language,
+        demoScenarioId,
+        now: Date.now(),
+      });
     },
     [dispatch, player, recorder],
   );

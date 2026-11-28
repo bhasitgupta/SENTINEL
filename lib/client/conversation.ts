@@ -4,14 +4,7 @@ import type { AnalyzeRequestInput, AnalyzeResponse, VerdictResponse } from '@/li
 /** Conversation state machine (TRD §3). Pure reducer; side effects live in useConversation. */
 
 export type Phase =
-  | 'idle'
-  | 'recording'
-  | 'transcribing'
-  | 'analyzing'
-  | 'awaiting_answer'
-  | 'verdict'
-  | 'paid'
-  | 'error';
+  'idle' | 'recording' | 'transcribing' | 'analyzing' | 'awaiting_answer' | 'verdict' | 'paid' | 'error';
 
 export interface Spoken {
   say: string;
@@ -40,7 +33,13 @@ export interface ConvState {
 }
 
 export type Action =
-  | { type: 'RESET'; checkId: string; language: AppLanguage; demoScenarioId?: DemoScenarioId | null; now: number }
+  | {
+      type: 'RESET';
+      checkId: string;
+      language: AppLanguage;
+      demoScenarioId?: DemoScenarioId | null;
+      now: number;
+    }
   | { type: 'SET_LANGUAGE'; language: AppLanguage }
   | { type: 'START_RECORDING' }
   | { type: 'CANCEL_RECORDING' }

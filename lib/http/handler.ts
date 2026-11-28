@@ -31,7 +31,7 @@ export interface ApiOptions<T> {
 const DEFAULT_JSON_MAX = 32 * 1024;
 const DeviceId = z.uuid();
 
-let limiters: Record<LimitKind, RateLimiter> & { ip: RateLimiter } | null = null;
+let limiters: (Record<LimitKind, RateLimiter> & { ip: RateLimiter }) | null = null;
 function getLimiters(): Record<LimitKind, RateLimiter> & { ip: RateLimiter } {
   if (!limiters) {
     const perMin = softConfig().rateLimitPerMin;

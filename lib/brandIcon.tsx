@@ -21,7 +21,14 @@ export function brandIconElement(size: number): ReactElement {
           strokeWidth="1.5"
         />
         <path d="M24 12.5 16 15.5v6c0 5 3.4 8.3 8 9.5 4.6-1.2 8-4.5 8-9.5v-6l-8-3Z" fill="#fff" />
-        <path d="m20.5 21.6 2.6 2.6 4.8-5" fill="none" stroke="#6d001a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="m20.5 21.6 2.6 2.6 4.8-5"
+          fill="none"
+          stroke="#6d001a"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );

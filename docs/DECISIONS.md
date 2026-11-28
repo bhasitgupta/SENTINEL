@@ -25,3 +25,8 @@ One line per decision: date · decision · why. Claude Code appends here wheneve
 | 2026-11-27 | API tests stub `fetch` instead of MSW; no Husky | Fewer dependencies; CI enforces the same checks |
 | 2026-11-27 | Provider config errors return 502 `*_FAILED` (retryable false), never 500 | Client falls back to browser speech / rules cleanly |
 | 2026-11-27 | `docs/ROUND2_BRIEF.md` still empty, so no scope overrides applied | Fill it in; re-check scope against the judging criteria |
+| 2026-11-27 | Desktop two-column home (intro + steps + 1930 card left, talk panel right) from 1024px; Tiro Devanagari Hindi serif for headlines | Desktop wasted space in a single phone column; an Indian print serif (Latin + Devanagari) gives calm authority and stays one extra font file |
+| 2026-11-27 | Language switch in the top bar (inline on desktop, sheet on phones) | Users could only pick a language at first visit |
+| 2026-11-27 | Groq as LLM (`openai/gpt-oss-120b`, reasoning low) and Groq Whisper `whisper-large-v3` as STT; Sarvam optional, each STT falls back to the other | Owner supplied a Groq key; one provider covers LLM + STT, ~1 s responses; fetch only, no groq-sdk |
+| 2026-11-27 | Hinglish Whisper calls use `language=hi` + a Roman Hinglish prompt | Whisper has no Hinglish code; the rule engine already normalises Devanagari |
+| 2026-11-27 | Free-tier 8K tokens/min: LLM 429 falls back to the rule engine (never low); eval gets `EVAL_DELAY_MS` / `EVAL_LIMIT` | Demo keeps working under rate limits; eval can run on a free key |

@@ -33,7 +33,8 @@ export function buildComplaint(verdict: Verdict, turns: Turn[], now: Date): Comp
   fields['Date & time'] = formatIst(now);
   fields['Type'] = `Impersonation / fraud – ${verdict.patternLabel.en}`;
   if (verdict.callerClaim) fields['Caller claimed to be'] = clip(verdict.callerClaim, 80);
-  if (verdict.callerContact) fields['Caller number / ID'] = `${clip(verdict.callerContact, 60)} (as told by victim)`;
+  if (verdict.callerContact)
+    fields['Caller number / ID'] = `${clip(verdict.callerContact, 60)} (as told by victim)`;
   if (verdict.amount) {
     const via = verdict.paymentMethod ? ` via ${clip(verdict.paymentMethod, 40)}` : '';
     fields['Amount lost'] = `${formatInr(verdict.amount)}${via}`;
@@ -46,7 +47,10 @@ export function buildComplaint(verdict: Verdict, turns: Turn[], now: Date): Comp
   if (happened) fields['What happened'] = clip(happened, 500);
   fields['Action taken'] = 'Calling the 1930 helpline and reporting on cybercrime.gov.in.';
 
-  const lines = ['Shikayat ka saar / Complaint summary', ...Object.entries(fields).map(([k, v]) => `${k}: ${v}`)];
+  const lines = [
+    'Shikayat ka saar / Complaint summary',
+    ...Object.entries(fields).map(([k, v]) => `${k}: ${v}`),
+  ];
   const text = lines.join('\n');
   return { text: text.length > MAX_CHARS ? `${text.slice(0, MAX_CHARS - 1)}…` : text, fields };
 }

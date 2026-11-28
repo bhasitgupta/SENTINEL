@@ -9,7 +9,7 @@ Tap one big button, say what the caller said (Hindi, Hinglish or English), hear 
 
 ## Features
 
-- Voice in, voice out: Sarvam `saaras:v3` speech-to-text, `bulbul:v3` text-to-speech, browser speech fallback.
+- Voice in, voice out: Sarvam `saaras:v3` or Groq `whisper-large-v3` speech-to-text (each falls back to the other), Sarvam `bulbul:v3` text-to-speech, browser speech fallback.
 - Scam brain: OpenAI-compatible LLM **plus a deterministic rule engine that can only raise risk**. A scam is never marked safe.
 - Follow-ups (max 2), read-back confirmation, yes/no by voice or tap, max 2 corrections.
 - Verdict card (colour + icon + word), family call / WhatsApp alert, "I already paid" → 1930 + complaint summary.
@@ -25,24 +25,27 @@ npm ci
 npm run dev                     # http://localhost:3000
 ```
 
-| Command | What it does |
-|---|---|
-| `npm run check` | lint + typecheck + unit/API/component tests |
-| `npm run test:cov` | tests with coverage (gate: 80% lines on `lib/scam`, `lib/voice`) |
-| `npm run build && npm run test:e2e` | Playwright E2E (Pixel 7, APIs mocked) |
-| `npm run eval` | live LLM evaluation on 30 cases (costs money) |
-| `docker compose up --build` | production container on :3000 |
+| Command                             | What it does                                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `npm run check`                     | lint + typecheck + unit/API/component tests                                                    |
+| `npm run test:cov`                  | tests with coverage (gate: 80% lines on `lib/scam`, `lib/voice`)                               |
+| `npm run build && npm run test:e2e` | Playwright E2E (Pixel 7, APIs mocked)                                                          |
+| `npm run eval`                      | live LLM evaluation on 30 cases (costs money). Free tiers: `EVAL_DELAY_MS=15000 EVAL_LIMIT=10` |
+| `docker compose up --build`         | production container on :3000                                                                  |
 
 ### Environment
 
-| Variable | Required | Notes |
-|---|---|---|
-| `SARVAM_API_KEY` | yes | Server only |
-| `SARVAM_STT_MODEL` / `SARVAM_TTS_MODEL` | no | default `saaras:v3` / `bulbul:v3` |
-| `SARVAM_TTS_SPEAKER` | no | must match the TTS model (e.g. `ritu`, `priya` for bulbul:v3) |
-| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | yes | any OpenAI-compatible `chat/completions` endpoint |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | no | enables family sync + history; run `supabase/migrations/0001_init.sql` first |
-| `RATE_LIMIT_PER_MIN` | no | default 30 per device+IP on AI routes |
+| Variable                                    | Required | Notes                                                                                 |
+| ------------------------------------------- | -------- | ------------------------------------------------------------------------------------- |
+| `SARVAM_API_KEY`                            | no       | Sarvam STT + TTS. Without it: Groq Whisper STT, browser speech                        |
+| `SARVAM_STT_MODEL` / `SARVAM_TTS_MODEL`     | no       | default `saaras:v3` / `bulbul:v3`                                                     |
+| `SARVAM_TTS_SPEAKER`                        | no       | must match the TTS model (e.g. `ritu`, `priya` for bulbul:v3)                         |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`  | yes      | any OpenAI-compatible `chat/completions` endpoint (we use Groq `openai/gpt-oss-120b`) |
+| `LLM_REASONING_EFFORT`                      | no       | `low` for reasoning models like gpt-oss                                               |
+| `GROQ_API_KEY`, `GROQ_STT_MODEL`            | no       | Groq Whisper STT (default `whisper-large-v3`); fallback when Sarvam fails             |
+| `STT_PROVIDER`                              | no       | `sarvam` or `groq` first                                                              |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | no       | enables family sync + history; run `supabase/migrations/0001_init.sql` first          |
+| `RATE_LIMIT_PER_MIN`                        | no       | default 30 per device+IP on AI routes                                                 |
 
 Without keys the app still runs: verdicts come from the rule engine and demo fallbacks, voice uses the browser's speech.
 
@@ -69,7 +72,22 @@ Code map: `app/api/*` thin route handlers (`withApi`), `lib/scam/*` pure engine,
 
 ## Deploy
 
-Vercel: import the repo, add the env vars for Production + Preview, region `bom1`. Docker: `docker compose up --build` (env from `.env.local`). Set repo variable `APP_URL` for the uptime workflow.
+### Docker
+
+```bash
+cp .env.example .env.local   # optional: without keys the rule engine still works
+docker compose up --build    # http://localhost:3000
+```
+
+Multi-stage `node:24-alpine` image, Next.js standalone output, non-root user, read-only filesystem, all Linux capabilities dropped, health check on `/api/health`. Plain Docker: `docker build -t askfirst .` then `docker run -p 3000:3000 --env-file .env.local askfirst`.
+
+### Vercel
+
+1. Import this repository in Vercel. `vercel.json` sets the framework, the `bom1` (Mumbai) region and a 30 s limit for API routes.
+2. Add the variables from `.env.example` under Settings, Environment Variables (Production and Preview). Never prefix them with `NEXT_PUBLIC_`.
+3. Deploy, then open `/api/health` on the live URL.
+
+Set the repository variable `APP_URL` to the live URL to enable the uptime workflow.
 
 ## Team
 

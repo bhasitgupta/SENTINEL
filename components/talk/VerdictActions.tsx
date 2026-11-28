@@ -87,7 +87,11 @@ export function FeedbackPrompt({
   }, []);
   if (!show) return null;
   return (
-    <div className="animate-fade-up rounded-2xl border border-line bg-surface p-4" role="group" aria-label={s.feedbackQ}>
+    <div
+      className="animate-fade-up rounded-2xl border border-line bg-surface p-4"
+      role="group"
+      aria-label={s.feedbackQ}
+    >
       {value === null ? (
         <>
           <p className="mb-3 text-lg font-semibold">{s.feedbackQ}</p>

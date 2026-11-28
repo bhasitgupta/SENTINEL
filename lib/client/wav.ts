@@ -48,7 +48,8 @@ export function rms(samples: Float32Array): number {
 export async function blobToWav16k(blob: Blob): Promise<{ wav: Blob; durationMs: number; rms: number }> {
   const arrayBuf = await blob.arrayBuffer();
   const AC: typeof AudioContext =
-    window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   const ctx = new AC();
   try {
     const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));

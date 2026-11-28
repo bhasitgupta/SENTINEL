@@ -131,7 +131,11 @@ describe('applyPolicy (TEST_PLAN P1–P9)', () => {
   });
 
   it('alreadyPaid attaches a complaint and masks numbers in the summary', () => {
-    const out = verdictOut('high', 0.9, { alreadyPaid: true, amount: 20000, summary: 'Sent money to 9812345678.' });
+    const out = verdictOut('high', 0.9, {
+      alreadyPaid: true,
+      amount: 20000,
+      summary: 'Sent money to 9812345678.',
+    });
     const r = applyPolicy(out, evaluateRules('x'), ctx());
     expect(r.step === 'verdict' && r.complaint?.text).toContain('₹20,000');
     expect(r.step === 'verdict' && r.verdict.summary).not.toContain('9812345678');

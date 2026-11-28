@@ -34,6 +34,10 @@ const hinglish = {
   aboutLink: 'Kaise kaam karta hai',
   emergency: 'Emergency?',
   call1930: '1930 par call karein',
+  lostTitle: 'Paise chale gaye?',
+  lostBody: 'Ghabraiye mat. Pehle kuch ghante sabse zaroori hain. Abhi 1930 par call kijiye.',
+  langButton: 'Bhasha',
+  shortcutHint: 'Keyboard par Space dabakar bhi bol sakte hain',
   secondsLeft: '{n} second baaki',
 
   youSaid: 'Aapne kaha',
@@ -138,11 +142,7 @@ const hi: UiStrings = {
   tagline: 'पहले पूछो, फिर पैसा भेजो।',
   skip: 'सीधे मुख्य हिस्से पर जाइए',
   consentTitle: 'नमस्ते! मैं AskFirst हूँ।',
-  consentLines: [
-    'आप बोलिए, हम सुनेंगे और समझाएंगे।',
-    'आपकी आवाज़ सेव नहीं होती।',
-    'परिवार को तभी बताएंगे जब आप कहेंगे।',
-  ],
+  consentLines: ['आप बोलिए, हम सुनेंगे और समझाएंगे।', 'आपकी आवाज़ सेव नहीं होती।', 'परिवार को तभी बताएंगे जब आप कहेंगे।'],
   consentAccept: 'ठीक है, शुरू करें',
   privacyLink: 'प्राइवेसी की पूरी जानकारी',
   languageLabel: 'भाषा चुनिए',
@@ -162,6 +162,10 @@ const hi: UiStrings = {
   aboutLink: 'कैसे काम करता है',
   emergency: 'इमरजेंसी?',
   call1930: '1930 पर कॉल करें',
+  lostTitle: 'पैसे चले गए?',
+  lostBody: 'घबराइए मत। पहले कुछ घंटे सबसे ज़रूरी हैं। अभी 1930 पर कॉल कीजिए।',
+  langButton: 'भाषा',
+  shortcutHint: 'कीबोर्ड पर Space दबाकर भी बोल सकते हैं',
   secondsLeft: '{n} सेकंड बाक़ी',
   youSaid: 'आपने कहा',
   sampleTag: 'सैंपल',
@@ -200,8 +204,7 @@ const hi: UiStrings = {
   errorGeneric: 'अभी जवाब नहीं मिल पाया। दोबारा कोशिश कीजिए।',
   retry: 'दोबारा कोशिश करें',
   micDeniedTitle: 'माइक की इजाज़त नहीं मिली',
-  micDeniedBody:
-    'ब्राउज़र में ऊपर ताले (🔒) पर दबाइए और Microphone को "Allow" कीजिए। तब तक सैंपल सुनें या लिखकर बताएं।',
+  micDeniedBody: 'ब्राउज़र में ऊपर ताले (🔒) पर दबाइए और Microphone को "Allow" कीजिए। तब तक सैंपल सुनें या लिखकर बताएं।',
   micUnsupported: 'इस ब्राउज़र में माइक काम नहीं करता। लिखकर बताएं या सैंपल सुनें।',
   keyboardTitle: 'लिखकर बताएं',
   keyboardPlaceholder: 'जैसे: CBI वाले ने वीडियो कॉल पर पैसे मांगे…',
@@ -280,6 +283,10 @@ const en: UiStrings = {
   aboutLink: 'How it works',
   emergency: 'Emergency?',
   call1930: 'Call 1930',
+  lostTitle: 'Money already sent?',
+  lostBody: "Don't panic. The first few hours matter most. Call 1930 now.",
+  langButton: 'Language',
+  shortcutHint: 'Tip: press Space to start or stop talking',
   secondsLeft: '{n} seconds left',
   youSaid: 'You said',
   sampleTag: 'Sample',
@@ -374,7 +381,11 @@ export function t(lang: AppLanguage): UiStrings {
   return ALL[lang];
 }
 
-export const LANGUAGE_NAMES: Record<AppLanguage, string> = { hi: 'हिन्दी', hinglish: 'Hinglish', en: 'English' };
+export const LANGUAGE_NAMES: Record<AppLanguage, string> = {
+  hi: 'हिन्दी',
+  hinglish: 'Hinglish',
+  en: 'English',
+};
 
 export function fmt(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => (k in vars ? String(vars[k]) : `{${k}}`));

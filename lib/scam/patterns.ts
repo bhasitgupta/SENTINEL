@@ -86,7 +86,11 @@ export const PATTERNS: Record<PatternId, PatternInfo> = {
       hi: 'पहले अपने बेटे या बेटी को उनके पुराने नंबर पर ख़ुद कॉल कीजिए।',
       en: 'First call your family member yourself on their known number.',
     },
-    action: { hinglish: 'Khud family ko call kijiye', hi: 'ख़ुद परिवार को कॉल कीजिए', en: 'Call your family yourself' },
+    action: {
+      hinglish: 'Khud family ko call kijiye',
+      hi: 'ख़ुद परिवार को कॉल कीजिए',
+      en: 'Call your family yourself',
+    },
     defaultRisk: 'high',
   },
   otp_pin_request: {
@@ -122,7 +126,11 @@ export const PATTERNS: Record<PatternId, PatternInfo> = {
       hi: 'काम के बदले पहले पैसे मांगना धोखा है।',
       en: 'A job that asks you to pay first is a scam.',
     },
-    action: { hinglish: 'Koi paise jama mat kijiye', hi: 'कोई पैसे जमा मत कीजिए', en: 'Do not deposit any money' },
+    action: {
+      hinglish: 'Koi paise jama mat kijiye',
+      hi: 'कोई पैसे जमा मत कीजिए',
+      en: 'Do not deposit any money',
+    },
     defaultRisk: 'high',
   },
   refund_cashback: {

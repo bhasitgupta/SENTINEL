@@ -82,7 +82,11 @@ describe('fallback verdicts', () => {
 
   it('rule hits drive pattern + complaint when already paid', () => {
     const text = 'Naye number se call aaya bete ka accident hua. Maine PhonePe se ₹20,000 bhej diye.';
-    const r = buildFallbackVerdict(evaluateRules(text), { language: 'en', turns: [{ role: 'user', text }], now: new Date() });
+    const r = buildFallbackVerdict(evaluateRules(text), {
+      language: 'en',
+      turns: [{ role: 'user', text }],
+      now: new Date(),
+    });
     expect(r.verdict.risk).toBe('high');
     expect(r.verdict.pattern).toBe('family_emergency');
     expect(r.verdict.alreadyPaid).toBe(true);

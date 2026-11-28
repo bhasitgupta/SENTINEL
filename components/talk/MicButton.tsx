@@ -45,9 +45,21 @@ export function MicButton({
           'disabled:cursor-not-allowed disabled:opacity-60',
           recording
             ? 'bg-black border-4 border-high shadow-[0_0_60px_-6px_rgb(255_90_102/0.7)]'
-            : 'bg-brand border-4 border-brand-500 shadow-[0_0_80px_-10px_rgb(176_21_61/0.9)] hover:bg-brand-600 motion-safe:animate-pulse-soft',
+            : 'bg-brand border-4 border-brand-500 shadow-[0_0_80px_-10px_rgb(176_21_61/0.9)] hover:bg-brand-600',
         ].join(' ')}
       >
+        {visual === 'idle' ? (
+          <>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-brand-300/50 motion-safe:animate-ripple"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-brand-300/40 motion-safe:animate-ripple [animation-delay:1.4s]"
+            />
+          </>
+        ) : null}
         {recording ? (
           <span
             ref={ringRef}

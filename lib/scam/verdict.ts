@@ -91,9 +91,7 @@ const ASK =
 
 /** True if any sentence asks the user FOR sensitive data (rule 4: never ask for OTP/PIN/etc). */
 export function isUnsafeAsk(text: string): boolean {
-  return text
-    .split(/(?<=[.!?।])\s+/)
-    .some((s) => SENSITIVE.test(s) && ASK.test(s) && !NEGATION.test(s));
+  return text.split(/(?<=[.!?।])\s+/).some((s) => SENSITIVE.test(s) && ASK.test(s) && !NEGATION.test(s));
 }
 
 function clip(s: string, n: number): string {

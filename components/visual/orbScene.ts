@@ -60,7 +60,12 @@ export function createOrbScene(
 ): OrbScene | null {
   let renderer: ThreeNS.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'low-power',
+    });
   } catch {
     return null;
   }
@@ -111,7 +116,11 @@ export function createOrbScene(
 
   // Thin halo rings for structure.
   const ringGeo = new THREE.TorusGeometry(1.42, 0.004, 8, 160);
-  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#e4566f'), transparent: true, opacity: 0.35 });
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color('#e4566f'),
+    transparent: true,
+    opacity: 0.35,
+  });
   const ring = new THREE.Mesh(ringGeo, ringMat);
   ring.rotation.x = Math.PI / 2.3;
   scene.add(ring);

@@ -15,7 +15,11 @@ const ORDER: AppLanguage[] = ['hi', 'hinglish', 'en'];
 export function LanguagePicker({ compact = false }: { compact?: boolean }): ReactNode {
   const { lang, setLang, s } = useApp();
   return (
-    <div role="radiogroup" aria-label={s.languageLabel} className="grid grid-cols-3 gap-1 rounded-2xl border border-line-strong bg-black p-1">
+    <div
+      role="radiogroup"
+      aria-label={s.languageLabel}
+      className="grid grid-cols-3 gap-1 rounded-2xl border border-line-strong bg-black p-1"
+    >
       {ORDER.map((l) => {
         const active = l === lang;
         return (
@@ -46,13 +50,17 @@ const ICONS = ['🎤', '🔒', '👨‍👩‍👧'];
 export function ConsentSheet(): ReactNode {
   const { consented, acceptConsent, s } = useApp();
   return (
-    <Sheet open={!consented} onClose={() => undefined} title={s.consentTitle} closeLabel={s.close} dismissible={false}>
+    <Sheet
+      open={!consented}
+      onClose={() => undefined}
+      title={s.consentTitle}
+      closeLabel={s.close}
+      dismissible={false}
+    >
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3">
           <LogoMark size={52} />
-          <p className="text-lg font-semibold text-brand-100">
-            AskFirst · {s.appLocal}
-          </p>
+          <p className="text-lg font-semibold text-brand-100">AskFirst · {s.appLocal}</p>
         </div>
         <ul className="flex flex-col gap-3">
           {s.consentLines.map((line, i) => (
@@ -71,7 +79,10 @@ export function ConsentSheet(): ReactNode {
         <Button variant="primary" size="xl" icon="check" onClick={acceptConsent}>
           {s.consentAccept}
         </Button>
-        <Link href="/privacy" className="mx-auto min-h-[2.8rem] content-center text-base text-ink-muted underline underline-offset-4 hover:text-white">
+        <Link
+          href="/privacy"
+          className="mx-auto min-h-[2.8rem] content-center text-base text-ink-muted underline underline-offset-4 hover:text-white"
+        >
           {s.privacyLink}
         </Link>
       </div>

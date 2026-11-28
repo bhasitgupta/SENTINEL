@@ -4,13 +4,7 @@ import type { AppLanguage } from '@/lib/schemas/common';
 export type Tri = Record<AppLanguage, string>;
 
 export type FixedPromptKey =
-  | 'greeting'
-  | 'not_heard'
-  | 'network_slow'
-  | 'correction'
-  | 'unsure_default'
-  | 'paid_urgent'
-  | 'long_story';
+  'greeting' | 'not_heard' | 'network_slow' | 'correction' | 'unsure_default' | 'paid_urgent' | 'long_story';
 
 /** Fixed spoken prompts (VOICE_PIPELINE §7). Pre-cached by the TTS layer. */
 export const FIXED_PROMPTS: Record<FixedPromptKey, Tri> = {
@@ -83,13 +77,21 @@ export const GENERIC_READBACK: Tri = {
 
 export const READBACK = {
   intro: { hinglish: 'Aapne bataya ki', hi: 'आपने बताया कि', en: 'You said' } satisfies Tri,
-  unknownCaller: { hinglish: 'ek anjaan vyakti', hi: 'एक अनजान व्यक्ति', en: 'an unknown person' } satisfies Tri,
+  unknownCaller: {
+    hinglish: 'ek anjaan vyakti',
+    hi: 'एक अनजान व्यक्ति',
+    en: 'an unknown person',
+  } satisfies Tri,
   askedFor: { hinglish: 'ne {amount} maange', hi: 'ने {amount} मांगे', en: 'asked for {amount}' } satisfies Tri,
   contacted: { hinglish: 'ne aapse sampark kiya', hi: 'ने आपसे संपर्क किया', en: 'contacted you' } satisfies Tri,
 };
 
 export const RISK_INTRO: Record<'high' | 'medium' | 'low', Tri> = {
-  high: { hinglish: 'Yeh {label} lagta hai.', hi: 'यह {label} लगता है।', en: 'This looks like a scam: {label}.' },
+  high: {
+    hinglish: 'Yeh {label} lagta hai.',
+    hi: 'यह {label} लगता है।',
+    en: 'This looks like a scam: {label}.',
+  },
   medium: { hinglish: 'Yeh shak wali baat hai.', hi: 'यह शक वाली बात है।', en: 'This looks suspicious.' },
   low: { hinglish: 'Yeh theek lagta hai.', hi: 'यह ठीक लगता है।', en: 'This looks okay.' },
 };

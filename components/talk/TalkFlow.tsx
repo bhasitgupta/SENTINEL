@@ -38,7 +38,11 @@ export function TalkFlow(): ReactNode {
   const busy = phase === 'transcribing' || phase === 'analyzing';
   const recording = phase === 'recording';
   const showMic = phase !== 'verdict' && phase !== 'paid';
-  const micVisual: MicVisual = recording ? 'recording' : busy || isSpeaking || c.recorderState !== 'idle' ? 'busy' : 'idle';
+  const micVisual: MicVisual = recording
+    ? 'recording'
+    : busy || isSpeaking || c.recorderState !== 'idle'
+      ? 'busy'
+      : 'idle';
   const micLabel = recording
     ? s.micStop
     : busy
@@ -65,25 +69,51 @@ export function TalkFlow(): ReactNode {
           ? 'speaking'
           : 'idle';
 
+  // Desktop shortcut: Space starts / stops recording (ignored while typing, in a sheet or on a control).
+  const { startRecording, stopRecording } = c;
+  useEffect(() => {
+    if (!showMic) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.code !== 'Space' || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = e.target instanceof HTMLElement ? e.target : null;
+      if (el?.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (micVisual === 'busy') return;
+      e.preventDefault();
+      if (recording) void stopRecording();
+      else void startRecording();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showMic, micVisual, recording, startRecording, stopRecording]);
+
   const lastAssistantIdx = turns.map((t) => t.role).lastIndexOf('assistant');
   const awaitingConfirm = phase === 'awaiting_answer' && state.lastStep === 'confirm';
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pt-4 pb-6">
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pt-4 pb-6 lg:mb-10 lg:min-h-[calc(100dvh-13rem)] lg:self-start lg:max-w-none lg:rounded-[2rem] lg:border lg:border-line lg:bg-black/40 lg:px-8 lg:pt-6 lg:pb-6 lg:shadow-[0_40px_120px_-60px_rgb(109_0_26/0.9)] lg:backdrop-blur-sm">
       <p className="sr-only" aria-live="polite" role="status">
         {c.live}
       </p>
 
       {turns.length === 0 && phase !== 'error' ? (
-        <div className="mt-2 text-center">
-          <h1 className="text-[1.8rem] leading-tight font-extrabold tracking-tight text-balance">{s.homeHeading}</h1>
-          <p className="mt-2 text-lg text-ink-muted">{s.homeSub}</p>
+        <div className="stagger mt-3 text-center lg:hidden">
+          <h1 className="display mx-auto max-w-[16ch] text-[2.1rem] min-[600px]:text-[2.6rem]">
+            {s.homeHeading}
+          </h1>
+          <p className="mt-3 text-lg text-ink-muted">{s.homeSub}</p>
         </div>
       ) : null}
 
       {phase === 'paid' && result ? (
         <div className="mt-2">
-          <PaidScreen verdict={result.verdict} complaint={result.complaint} turns={turns} s={s} onBack={c.closePaid} />
+          <PaidScreen
+            verdict={result.verdict}
+            complaint={result.complaint}
+            turns={turns}
+            s={s}
+            onBack={c.closePaid}
+          />
         </div>
       ) : (
         <>
@@ -118,7 +148,12 @@ export function TalkFlow(): ReactNode {
 
           {phase === 'idle' && state.lastSpoken && turns.length === 0 ? (
             <div className="mt-4">
-              <AssistantBubble text={state.lastSpoken.say} name={s.assistant} replayLabel={s.replay} stopLabel={s.stop} />
+              <AssistantBubble
+                text={state.lastSpoken.say}
+                name={s.assistant}
+                replayLabel={s.replay}
+                stopLabel={s.stop}
+              />
             </div>
           ) : null}
 
@@ -154,7 +189,7 @@ export function TalkFlow(): ReactNode {
           ) : null}
 
           {phase === 'verdict' && result ? (
-            <div className="mt-5 flex flex-col gap-4">
+            <div className="stagger mt-5 flex flex-col gap-4">
               <VerdictCard verdict={result.verdict} lang={lang} s={s} />
               {isSpeaking ? (
                 <Button variant="ghost" icon="stop" onClick={c.stopSpeaking}>
@@ -182,9 +217,14 @@ export function TalkFlow(): ReactNode {
           ) : null}
 
           {showMic ? (
-            <div className="relative mt-auto flex flex-col items-center pt-8">
+            <div
+              className={`relative mt-auto flex animate-rise flex-col items-center pt-8 [animation-delay:200ms] ${turns.length === 0 ? 'lg:mb-auto lg:pt-16' : ''}`}
+            >
               <div className="relative grid place-items-center">
-                <VoiceOrb mode={orbMode} className="absolute top-1/2 left-1/2 size-[min(19rem,100vw)] -translate-x-1/2 -translate-y-[58%]" />
+                <VoiceOrb
+                  mode={orbMode}
+                  className="absolute top-1/2 left-1/2 size-[min(19rem,100vw)] -translate-x-1/2 lg:size-[25rem] -translate-y-[58%]"
+                />
                 <div className="relative">
                   <MicButton
                     visual={micVisual}
@@ -199,13 +239,23 @@ export function TalkFlow(): ReactNode {
                   {s.cancel}
                 </Button>
               ) : (
-                <div className="mt-4 grid w-full max-w-md grid-cols-2 gap-3">
-                  <Button variant="outline" icon="play" onClick={() => setSheet('sample')} disabled={busy}>
-                    {s.sample}
-                  </Button>
-                  <Button variant="outline" icon="keyboard" onClick={() => setSheet('keyboard')} disabled={busy}>
-                    {s.keyboard}
-                  </Button>
+                <div className="mt-4 flex w-full max-w-md flex-col items-center gap-4">
+                  <div className="grid w-full grid-cols-2 gap-3">
+                    <Button variant="outline" icon="play" onClick={() => setSheet('sample')} disabled={busy}>
+                      {s.sample}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      icon="keyboard"
+                      onClick={() => setSheet('keyboard')}
+                      disabled={busy}
+                    >
+                      {s.keyboard}
+                    </Button>
+                  </div>
+                  {turns.length === 0 ? (
+                    <p className="hidden text-base text-ink-faint lg:block">{s.shortcutHint}</p>
+                  ) : null}
                 </div>
               )}
             </div>
@@ -214,8 +264,19 @@ export function TalkFlow(): ReactNode {
       )}
       <div ref={endRef} />
 
-      <KeyboardSheet open={sheet === 'keyboard'} onClose={() => setSheet('none')} onSubmit={c.submitText} s={s} />
-      <SampleSheet open={sheet === 'sample'} onClose={() => setSheet('none')} onPick={c.startDemo} lang={lang} s={s} />
+      <KeyboardSheet
+        open={sheet === 'keyboard'}
+        onClose={() => setSheet('none')}
+        onSubmit={c.submitText}
+        s={s}
+      />
+      <SampleSheet
+        open={sheet === 'sample'}
+        onClose={() => setSheet('none')}
+        onPick={c.startDemo}
+        lang={lang}
+        s={s}
+      />
     </div>
   );
 }

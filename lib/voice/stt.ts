@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 import { ApiError } from '@/lib/http/errors';
 import type { AppLanguage } from '@/lib/schemas/common';
+import { log } from '@/lib/log';
+import { groqTranscribe } from './groqStt';
 import { sarvamFetch, voiceEnv } from './sarvamClient';
 
 const SttResponse = z.object({
@@ -23,11 +25,28 @@ export function cleanTranscript(text: string): { transcript: string; unclear: bo
   return { transcript, unclear: words.length < 3 };
 }
 
-export async function transcribe(
+export type SttProvider = 'sarvam' | 'groq';
+
+/** Providers to try, in order: STT_PROVIDER first (else Sarvam), then the other one as fallback. */
+export function sttOrder(env: {
+  SARVAM_API_KEY?: string;
+  GROQ_API_KEY?: string;
+  STT_PROVIDER?: SttProvider;
+}): SttProvider[] {
+  const has: Record<SttProvider, boolean> = {
+    sarvam: Boolean(env.SARVAM_API_KEY),
+    groq: Boolean(env.GROQ_API_KEY),
+  };
+  const first: SttProvider = env.STT_PROVIDER ?? 'sarvam';
+  const order: SttProvider[] = [first, first === 'sarvam' ? 'groq' : 'sarvam'];
+  return order.filter((p) => has[p]);
+}
+
+async function sarvamTranscribe(
   wav: Uint8Array,
   lang: AppLanguage,
-): Promise<{ transcript: string; detectedLanguage: string | null; unclear: boolean }> {
-  const env = voiceEnv('STT_FAILED');
+  model: string,
+): Promise<{ text: string; language: string | null }> {
   const { mode, languageCode } = sttParams(lang);
   const raw = await sarvamFetch('/speech-to-text', {
     timeoutMs: 15_000,
@@ -35,7 +54,7 @@ export async function transcribe(
     body: () => {
       const form = new FormData();
       form.set('file', new Blob([wav as BlobPart], { type: 'audio/wav' }), 'audio.wav');
-      form.set('model', env.SARVAM_STT_MODEL);
+      form.set('model', model);
       form.set('mode', mode);
       form.set('language_code', languageCode);
       return form;
@@ -43,6 +62,35 @@ export async function transcribe(
   });
   const parsed = SttResponse.safeParse(raw);
   if (!parsed.success) throw new ApiError('STT_FAILED');
-  const { transcript, unclear } = cleanTranscript(parsed.data.transcript);
-  return { transcript, detectedLanguage: parsed.data.language_code ?? null, unclear };
+  return { text: parsed.data.transcript, language: parsed.data.language_code ?? null };
+}
+
+export async function transcribe(
+  wav: Uint8Array,
+  lang: AppLanguage,
+): Promise<{ transcript: string; detectedLanguage: string | null; unclear: boolean }> {
+  const env = voiceEnv('STT_FAILED');
+  const order = sttOrder(env);
+  if (order.length === 0) {
+    log.error('stt_not_configured');
+    throw new ApiError('STT_FAILED', { retryable: false });
+  }
+  let lastError: unknown;
+  for (const provider of order) {
+    try {
+      const out =
+        provider === 'groq' && env.GROQ_API_KEY
+          ? {
+              text: await groqTranscribe(wav, lang, { apiKey: env.GROQ_API_KEY, model: env.GROQ_STT_MODEL }),
+              language: null,
+            }
+          : await sarvamTranscribe(wav, lang, env.SARVAM_STT_MODEL);
+      const { transcript, unclear } = cleanTranscript(out.text);
+      return { transcript, detectedLanguage: out.language, unclear };
+    } catch (e) {
+      lastError = e;
+      log.warn('stt_provider_failed', { provider });
+    }
+  }
+  throw lastError instanceof ApiError ? lastError : new ApiError('STT_FAILED');
 }

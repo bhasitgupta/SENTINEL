@@ -59,7 +59,9 @@ describe('VerdictCard', () => {
 
 describe('MicButton', () => {
   it('has an accessible name in every state and is disabled while busy', () => {
-    const { rerender } = render(<MicButton visual="idle" label="Bataiye, kya hua?" onClick={() => undefined} />);
+    const { rerender } = render(
+      <MicButton visual="idle" label="Bataiye, kya hua?" onClick={() => undefined} />,
+    );
     expect(screen.getByRole('button', { name: 'Bataiye, kya hua?' })).toBeTruthy();
     rerender(<MicButton visual="recording" label="Bas, rokiye" onClick={() => undefined} />);
     expect(screen.getByRole('button', { name: 'Bas, rokiye' }).getAttribute('aria-pressed')).toBe('true');
@@ -72,7 +74,9 @@ describe('ConfirmButtons', () => {
   it('fires yes / no', () => {
     const yes = vi.fn();
     const no = vi.fn();
-    render(<ConfirmButtons yesLabel={s.confirmYes} noLabel={s.confirmNo} hint={s.orSpeak} onYes={yes} onNo={no} />);
+    render(
+      <ConfirmButtons yesLabel={s.confirmYes} noLabel={s.confirmNo} hint={s.orSpeak} onYes={yes} onNo={no} />,
+    );
     fireEvent.click(screen.getByRole('button', { name: s.confirmYes }));
     fireEvent.click(screen.getByRole('button', { name: s.confirmNo }));
     expect(yes).toHaveBeenCalledOnce();

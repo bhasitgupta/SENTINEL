@@ -10,7 +10,12 @@ export interface WavInfo {
 }
 
 function ascii(buf: Uint8Array, offset: number): string {
-  return String.fromCharCode(buf[offset] ?? 0, buf[offset + 1] ?? 0, buf[offset + 2] ?? 0, buf[offset + 3] ?? 0);
+  return String.fromCharCode(
+    buf[offset] ?? 0,
+    buf[offset + 1] ?? 0,
+    buf[offset + 2] ?? 0,
+    buf[offset + 3] ?? 0,
+  );
 }
 
 /**
@@ -45,7 +50,14 @@ export function parseWav(buf: Uint8Array): WavInfo {
     offset = body + size + (size % 2);
   }
 
-  if (!fmt || dataBytes < 0 || fmt.format !== 1 || fmt.bits !== 16 || fmt.channels < 1 || fmt.sampleRate < 8000) {
+  if (
+    !fmt ||
+    dataBytes < 0 ||
+    fmt.format !== 1 ||
+    fmt.bits !== 16 ||
+    fmt.channels < 1 ||
+    fmt.sampleRate < 8000
+  ) {
     throw new ApiError('VALIDATION_ERROR', { message: 'Audio must be 16-bit PCM WAV' });
   }
   const bytesPerSec = fmt.sampleRate * fmt.channels * (fmt.bits / 8);

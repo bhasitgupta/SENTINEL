@@ -32,7 +32,9 @@ const RULES: Rule[] = [
     id: 'pin_request',
     pattern: 'otp_pin_request',
     weight: 3,
-    re: [/\bupi pin\b|\bm ?pin\b|\bpin (?:batao|bataiye|bataye|bata do|daalo|dalo|daaliye|daliye|share|enter|number)\b/],
+    re: [
+      /\bupi pin\b|\bm ?pin\b|\bpin (?:batao|bataiye|bataye|bata do|daalo|dalo|daaliye|daliye|share|enter|number)\b/,
+    ],
   },
   { id: 'cvv', pattern: 'otp_pin_request', weight: 3, re: [/\bcvv\b/] },
   {
@@ -58,13 +60,17 @@ const RULES: Rule[] = [
     id: 'secrecy',
     pattern: 'unknown',
     weight: 3,
-    re: [/kisi ko (?:mat|na|nahi|nahin) (?:batana|batao|bataiye|bataye|bataen)|don'?t tell anyone|do not tell anyone|tell no one|keep (?:it|this) secret/],
+    re: [
+      /kisi ko (?:mat|na|nahi|nahin) (?:batana|batao|bataiye|bataye|bataen)|don'?t tell anyone|do not tell anyone|tell no one|keep (?:it|this) secret/,
+    ],
   },
   {
     id: 'guaranteed_returns',
     pattern: 'investment_tip',
     weight: 3,
-    re: [/guaranteed|guarantee return|double (?:paisa|paise|return|money)|paisa double|paise double|pakka munafa|fixed return/],
+    re: [
+      /guaranteed|guarantee return|double (?:paisa|paise|return|money)|paisa double|paise double|pakka munafa|fixed return/,
+    ],
   },
   {
     id: 'prize_fee',
@@ -76,7 +82,9 @@ const RULES: Rule[] = [
     id: 'qr_receive',
     pattern: 'refund_cashback',
     weight: 3,
-    re: [/(?:qr|scan).{0,60}(?:receive|refund|cashback|paise milenge|paise aayenge|money)|(?:receive|refund|cashback).{0,60}\b(?:qr|scan)/],
+    re: [
+      /(?:qr|scan).{0,60}(?:receive|refund|cashback|paise milenge|paise aayenge|money)|(?:receive|refund|cashback).{0,60}\b(?:qr|scan)/,
+    ],
   },
   {
     id: 'task_deposit',
@@ -97,9 +105,16 @@ const RULES: Rule[] = [
     id: 'urgency',
     pattern: 'unknown',
     weight: 2,
-    re: [/aaj raat|tonight|\bturant\b|abhi ke abhi|\burgent|jaldi karo|immediately|right now|within (?:\d+|one|two|24) (?:hour|minute)/],
+    re: [
+      /aaj raat|tonight|\bturant\b|abhi ke abhi|\burgent|jaldi karo|immediately|right now|within (?:\d+|one|two|24) (?:hour|minute)/,
+    ],
   },
-  { id: 'electricity', pattern: 'electricity_cut', weight: 2, re: [/bijli|electricity|light (?:cut|kat)|power cut/] },
+  {
+    id: 'electricity',
+    pattern: 'electricity_cut',
+    weight: 2,
+    re: [/bijli|electricity|light (?:cut|kat)|power cut/],
+  },
   {
     id: 'link_app',
     pattern: 'kyc_block',
@@ -136,7 +151,12 @@ const RULES: Rule[] = [
     weight: 2,
     re: [/trading|share market|stock tip|crypto|bitcoin|telegram group|invest/],
   },
-  { id: 'job_offer', pattern: 'job_task', weight: 2, re: [/part ?time|work from home|ghar baithe (?:kamai|kamaye)/] },
+  {
+    id: 'job_offer',
+    pattern: 'job_task',
+    weight: 2,
+    re: [/part ?time|work from home|ghar baithe (?:kamai|kamaye)/],
+  },
   {
     id: 'authority_claim',
     pattern: 'digital_arrest',
@@ -149,9 +169,16 @@ const RULES: Rule[] = [
     id: 'money',
     pattern: 'unknown',
     weight: 1,
-    re: [/\b(?:paise|paisa|payment|pay|transfer|rupaye|rupees|upi|gpay|google pay|phonepe|paytm|bhejo|bhejne|bhejiye)\b|₹/],
+    re: [
+      /\b(?:paise|paisa|payment|pay|transfer|rupaye|rupees|upi|gpay|google pay|phonepe|paytm|bhejo|bhejne|bhejiye)\b|₹/,
+    ],
   },
-  { id: 'official', pattern: 'unknown', weight: 1, re: [/\b(?:bank|officer|sahab|manager|department|vibhag|sarkari)\b/] },
+  {
+    id: 'official',
+    pattern: 'unknown',
+    weight: 1,
+    re: [/\b(?:bank|officer|sahab|manager|department|vibhag|sarkari)\b/],
+  },
 ];
 
 export function evaluateRules(text: string): RuleResult {
@@ -166,11 +193,13 @@ export function evaluateRules(text: string): RuleResult {
       if (m) matched = matched ? `${matched} + ${m[0]}` : m[0];
       return Boolean(m);
     });
-    if (ok) hits.push({ id: rule.id, pattern: rule.pattern, weight: rule.weight, matched: matched.slice(0, 80) });
+    if (ok)
+      hits.push({ id: rule.id, pattern: rule.pattern, weight: rule.weight, matched: matched.slice(0, 80) });
   }
 
   const sum = hits.reduce((s, h) => s + h.weight, 0);
-  const risk: Risk | null = hits.some((h) => h.weight === 3) || sum >= 4 ? 'high' : sum >= 2 ? 'medium' : null;
+  const risk: Risk | null =
+    hits.some((h) => h.weight === 3) || sum >= 4 ? 'high' : sum >= 2 ? 'medium' : null;
 
   // Strongest specific pattern; generic signals (pattern "unknown") never win over a specific one.
   const scores = new Map<PatternId, number>();

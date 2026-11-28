@@ -16,6 +16,9 @@ export function setupEnv(): InMemoryRepo {
   vi.stubEnv('LLM_BASE_URL', 'https://llm.example.com/v1');
   vi.stubEnv('LLM_API_KEY', 'llm_test_1234567890');
   vi.stubEnv('LLM_MODEL', 'test-model');
+  vi.stubEnv('GROQ_API_KEY', '');
+  vi.stubEnv('STT_PROVIDER', '');
+  vi.stubEnv('LLM_REASONING_EFFORT', '');
   vi.stubEnv('RATE_LIMIT_PER_MIN', '30');
   vi.stubEnv('LOG_LEVEL', 'error');
   resetEnvCache();
@@ -31,10 +34,21 @@ export function wav(seconds: number): Uint8Array {
   return encodeWavBytes(new Float32Array(Math.round(16000 * seconds)).map((_, i) => Math.sin(i / 10) * 0.3));
 }
 
-export function jsonReq(url: string, body: unknown, opts: { method?: string; device?: string | null; ip?: string } = {}): Request {
-  const headers: Record<string, string> = { 'content-type': 'application/json', 'x-forwarded-for': opts.ip ?? '10.0.0.1' };
+export function jsonReq(
+  url: string,
+  body: unknown,
+  opts: { method?: string; device?: string | null; ip?: string } = {},
+): Request {
+  const headers: Record<string, string> = {
+    'content-type': 'application/json',
+    'x-forwarded-for': opts.ip ?? '10.0.0.1',
+  };
   if (opts.device !== null) headers['x-device-id'] = opts.device ?? DEVICE;
-  return new Request(`http://localhost${url}`, { method: opts.method ?? 'POST', headers, body: JSON.stringify(body) });
+  return new Request(`http://localhost${url}`, {
+    method: opts.method ?? 'POST',
+    headers,
+    body: JSON.stringify(body),
+  });
 }
 
 export function getReq(url: string, device: string | null = DEVICE): Request {
@@ -44,7 +58,10 @@ export function getReq(url: string, device: string | null = DEVICE): Request {
 }
 
 /** Multipart request with a fully serialised body and a content-length, like a real upload. */
-export async function audioReq(bytes: Uint8Array, opts: { device?: string | null; language?: string } = {}): Promise<Request> {
+export async function audioReq(
+  bytes: Uint8Array,
+  opts: { device?: string | null; language?: string } = {},
+): Promise<Request> {
   const form = new FormData();
   form.set('audio', new Blob([bytes as BlobPart], { type: 'audio/wav' }), 'a.wav');
   form.set('language', opts.language ?? 'hinglish');
@@ -62,7 +79,9 @@ export async function audioReq(bytes: Uint8Array, opts: { device?: string | null
 export const ctx = { params: Promise.resolve({}) } as { params: Promise<Record<string, never>> };
 
 /** Fetch stub that routes by URL. Each handler returns a Response (or throws to simulate network errors). */
-export function stubFetch(routes: Record<string, (req: { url: string; body: unknown }) => Response | Promise<Response>>): {
+export function stubFetch(
+  routes: Record<string, (req: { url: string; body: unknown }) => Response | Promise<Response>>,
+): {
   calls: Record<string, number>;
 } {
   const calls: Record<string, number> = {};
@@ -90,5 +109,7 @@ export function stubFetch(routes: Record<string, (req: { url: string; body: unkn
 }
 
 export function llmReply(obj: unknown): Response {
-  return Response.json({ choices: [{ message: { content: typeof obj === 'string' ? obj : JSON.stringify(obj) } }] });
+  return Response.json({
+    choices: [{ message: { content: typeof obj === 'string' ? obj : JSON.stringify(obj) } }],
+  });
 }

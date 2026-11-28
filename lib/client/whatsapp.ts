@@ -13,7 +13,9 @@ export function buildFamilyAlertUrl(
   const s = t(lang);
   const msg = [
     `⚠️ ${s.waTitle}`,
-    s.waLine1.replace('{name}', userName.trim() || s.waDefaultName).replace('{riskWord}', s.riskWord[verdict.risk]),
+    s.waLine1
+      .replace('{name}', userName.trim() || s.waDefaultName)
+      .replace('{riskWord}', s.riskWord[verdict.risk]),
     `${s.waType}: ${verdict.patternLabel[lang]}`,
     `${s.waWhat}: ${verdict.summary || '-'}`,
     `${s.waPaid}: ${verdict.alreadyPaid ? s.yes : s.no}`,

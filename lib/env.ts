@@ -6,7 +6,7 @@ const opt = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? undefined : v), schema);
 
 const EnvSchema = z.object({
-  SARVAM_API_KEY: z.string().min(10),
+  SARVAM_API_KEY: opt(z.string().min(10).optional()),
   SARVAM_STT_MODEL: opt(z.string().min(1).default('saaras:v3')),
   SARVAM_TTS_MODEL: opt(z.string().min(1).default('bulbul:v3')),
   SARVAM_TTS_SPEAKER: opt(z.string().min(1).optional()),
@@ -14,6 +14,10 @@ const EnvSchema = z.object({
   LLM_BASE_URL: z.url({ protocol: /^https?$/ }),
   LLM_API_KEY: z.string().min(10),
   LLM_MODEL: z.string().min(1),
+  LLM_REASONING_EFFORT: opt(z.enum(['low', 'medium', 'high']).optional()),
+  GROQ_API_KEY: opt(z.string().min(10).optional()),
+  GROQ_STT_MODEL: opt(z.string().min(1).default('whisper-large-v3')),
+  STT_PROVIDER: opt(z.enum(['sarvam', 'groq']).optional()),
   SUPABASE_URL: opt(z.url({ protocol: /^https?$/ }).optional()),
   SUPABASE_SERVICE_ROLE_KEY: opt(z.string().min(20).optional()),
   RATE_LIMIT_PER_MIN: opt(z.coerce.number().int().min(1).max(1000).default(30)),
@@ -44,10 +48,11 @@ export function resetEnvCache(): void {
 }
 
 /** Cheap presence checks that never throw (used by /api/health and optional features). */
-export function envPresence(): { sarvamKey: boolean; llmKey: boolean; db: boolean } {
+export function envPresence(): { sarvamKey: boolean; groqKey: boolean; llmKey: boolean; db: boolean } {
   const has = (k: string): boolean => Boolean(process.env[k]?.trim());
   return {
     sarvamKey: has('SARVAM_API_KEY'),
+    groqKey: has('GROQ_API_KEY'),
     llmKey: has('LLM_API_KEY') && has('LLM_BASE_URL') && has('LLM_MODEL'),
     db: has('SUPABASE_URL') && has('SUPABASE_SERVICE_ROLE_KEY'),
   };

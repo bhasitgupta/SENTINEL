@@ -43,7 +43,7 @@ export function PaidScreen({
 
   return (
     <section className="flex animate-fade-up flex-col gap-5" aria-labelledby="paid-heading">
-      <h2 id="paid-heading" className="text-[1.6rem] leading-tight font-extrabold text-high">
+      <h2 id="paid-heading" className="display text-[2rem] text-high">
         {s.paidTitle}
       </h2>
 
@@ -60,7 +60,10 @@ export function PaidScreen({
       <ol className="flex flex-col gap-3">
         {s.paidSteps.map((step, i) => (
           <li key={i} className="flex gap-3 rounded-2xl border border-line bg-surface p-4 text-lg">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-extrabold" aria-hidden="true">
+            <span
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-extrabold"
+              aria-hidden="true"
+            >
               {i + 1}
             </span>
             <span>{step}</span>
@@ -83,7 +86,13 @@ export function PaidScreen({
           <Button variant="brand" icon={copied ? 'check' : 'copy'} onClick={() => void copy()}>
             {copied ? s.copied : s.copy}
           </Button>
-          <LinkButton href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" variant="outline" icon="external">
+          <LinkButton
+            href="https://cybercrime.gov.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            icon="external"
+          >
             {s.openPortal}
           </LinkButton>
         </div>

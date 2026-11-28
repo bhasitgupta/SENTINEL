@@ -37,17 +37,28 @@ describe('checks', () => {
 
   it('A16: PATCH from another device → 404; same device → ok', async () => {
     await createCheck(jsonReq('/api/checks', check), ctx);
-    const other = await patchCheck(jsonReq(`/api/checks/${CHECK_ID}`, { helpful: true }, { method: 'PATCH', device: OTHER_DEVICE }), idCtx(CHECK_ID));
+    const other = await patchCheck(
+      jsonReq(`/api/checks/${CHECK_ID}`, { helpful: true }, { method: 'PATCH', device: OTHER_DEVICE }),
+      idCtx(CHECK_ID),
+    );
     expect(other.status).toBe(404);
-    const mine = await patchCheck(jsonReq(`/api/checks/${CHECK_ID}`, { helpful: true, familyAlerted: true }, { method: 'PATCH' }), idCtx(CHECK_ID));
+    const mine = await patchCheck(
+      jsonReq(`/api/checks/${CHECK_ID}`, { helpful: true, familyAlerted: true }, { method: 'PATCH' }),
+      idCtx(CHECK_ID),
+    );
     expect(mine.status).toBe(200);
     const items = (await (await listChecks(getReq('/api/checks'), ctx)).json()).items;
     expect(items[0]).toMatchObject({ helpful: true, familyAlerted: true });
   });
 
   it('PATCH with a non-uuid id → 404, empty patch → 400', async () => {
-    expect((await patchCheck(jsonReq('/api/checks/abc', { helpful: true }, { method: 'PATCH' }), idCtx('abc'))).status).toBe(404);
-    expect((await patchCheck(jsonReq(`/api/checks/${CHECK_ID}`, {}, { method: 'PATCH' }), idCtx(CHECK_ID))).status).toBe(400);
+    expect(
+      (await patchCheck(jsonReq('/api/checks/abc', { helpful: true }, { method: 'PATCH' }), idCtx('abc')))
+        .status,
+    ).toBe(404);
+    expect(
+      (await patchCheck(jsonReq(`/api/checks/${CHECK_ID}`, {}, { method: 'PATCH' }), idCtx(CHECK_ID))).status,
+    ).toBe(400);
   });
 
   it('cannot reuse another device’s check id', async () => {
@@ -69,14 +80,25 @@ describe('family', () => {
 
   it('A17: PUT 4 contacts → 400', async () => {
     const res = await putFamily(
-      jsonReq('/api/family', { profile: { name: 'Kamla', language: 'hinglish' }, contacts: [contact, contact, contact, contact] }, { method: 'PUT' }),
+      jsonReq(
+        '/api/family',
+        { profile: { name: 'Kamla', language: 'hinglish' }, contacts: [contact, contact, contact, contact] },
+        { method: 'PUT' },
+      ),
       ctx,
     );
     expect(res.status).toBe(400);
   });
 
   it('A18: PUT "98123 45678" → stored "+919812345678"; GET returns it', async () => {
-    const res = await putFamily(jsonReq('/api/family', { profile: { name: 'Kamla', language: 'hinglish' }, contacts: [contact] }, { method: 'PUT' }), ctx);
+    const res = await putFamily(
+      jsonReq(
+        '/api/family',
+        { profile: { name: 'Kamla', language: 'hinglish' }, contacts: [contact] },
+        { method: 'PUT' },
+      ),
+      ctx,
+    );
     expect(res.status).toBe(200);
     expect((await res.json()).contacts[0].phone).toBe('+919812345678');
     const got = await (await getFamily(getReq('/api/family'), ctx)).json();
@@ -85,7 +107,11 @@ describe('family', () => {
 
   it('invalid phone → 400 with a field path', async () => {
     const res = await putFamily(
-      jsonReq('/api/family', { profile: { name: 'Kamla', language: 'hi' }, contacts: [{ ...contact, phone: '12345' }] }, { method: 'PUT' }),
+      jsonReq(
+        '/api/family',
+        { profile: { name: 'Kamla', language: 'hi' }, contacts: [{ ...contact, phone: '12345' }] },
+        { method: 'PUT' },
+      ),
       ctx,
     );
     const body = await res.json();
@@ -94,9 +120,19 @@ describe('family', () => {
   });
 
   it('DELETE removes profile, contacts and checks for this device only', async () => {
-    await putFamily(jsonReq('/api/family', { profile: { name: 'Kamla', language: 'hi' }, contacts: [contact] }, { method: 'PUT' }), ctx);
+    await putFamily(
+      jsonReq(
+        '/api/family',
+        { profile: { name: 'Kamla', language: 'hi' }, contacts: [contact] },
+        { method: 'PUT' },
+      ),
+      ctx,
+    );
     await createCheck(jsonReq('/api/checks', check), ctx);
-    const res = await delFamily(new Request('http://localhost/api/family', { method: 'DELETE', headers: { 'x-device-id': DEVICE } }), ctx);
+    const res = await delFamily(
+      new Request('http://localhost/api/family', { method: 'DELETE', headers: { 'x-device-id': DEVICE } }),
+      ctx,
+    );
     expect(res.status).toBe(200);
     expect((await (await getFamily(getReq('/api/family'), ctx)).json()).profile).toBeNull();
     expect((await (await listChecks(getReq('/api/checks'), ctx)).json()).items).toHaveLength(0);

@@ -35,16 +35,26 @@ export function CheckHistory(): ReactNode {
     };
   }, []);
 
-  if (unavailable) return <p className="rounded-2xl border border-line bg-surface p-4 text-lg text-ink-muted">{s.dbUnavailable}</p>;
+  if (unavailable)
+    return (
+      <p className="rounded-2xl border border-line bg-surface p-4 text-lg text-ink-muted">
+        {s.dbUnavailable}
+      </p>
+    );
   if (!items) return <p className="text-lg text-ink-muted">{s.loading}</p>;
-  if (items.length === 0) return <p className="rounded-2xl border border-line bg-surface p-4 text-lg text-ink-muted">{s.historyEmpty}</p>;
+  if (items.length === 0)
+    return (
+      <p className="rounded-2xl border border-line bg-surface p-4 text-lg text-ink-muted">{s.historyEmpty}</p>
+    );
 
   return (
     <ul className="flex flex-col gap-3">
       {items.map((c) => (
         <li key={c.id} className="rounded-2xl border border-line bg-surface p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-full border px-3 text-base font-extrabold ${CHIP[c.risk]}`}>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-3 text-base font-extrabold ${CHIP[c.risk]}`}
+            >
               <span aria-hidden="true">{EMOJI[c.risk]}</span>
               {s.riskWord[c.risk]}
             </span>
@@ -62,7 +72,8 @@ export function CheckHistory(): ReactNode {
             ) : null}
             {c.helpful !== null ? (
               <span className="inline-flex items-center gap-1">
-                <Icon name={c.helpful ? 'thumbUp' : 'thumbDown'} size={18} /> {c.helpful ? s.helpfulYes : s.helpfulNo}
+                <Icon name={c.helpful ? 'thumbUp' : 'thumbDown'} size={18} />{' '}
+                {c.helpful ? s.helpfulYes : s.helpfulNo}
               </span>
             ) : null}
           </p>
@@ -85,7 +96,11 @@ export function DeleteData(): ReactNode {
   }
   if (state === 'confirm') {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border-2 border-high/60 bg-high-bg p-4" role="alertdialog" aria-label={s.deleteData}>
+      <div
+        className="flex flex-col gap-3 rounded-2xl border-2 border-high/60 bg-high-bg p-4"
+        role="alertdialog"
+        aria-label={s.deleteData}
+      >
         <p className="text-lg">{s.deleteConfirm}</p>
         <div className="grid grid-cols-2 gap-3">
           <Button

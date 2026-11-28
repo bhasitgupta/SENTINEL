@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { MAX_CONTACTS, normalizeIndianPhone, type FamilyDto, type FamilyInputRaw } from '@/lib/schemas/family';
+import {
+  MAX_CONTACTS,
+  normalizeIndianPhone,
+  type FamilyDto,
+  type FamilyInputRaw,
+} from '@/lib/schemas/family';
 import { useApp } from '@/components/providers/AppProvider';
 import { LanguagePicker } from '@/components/onboarding/Onboarding';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +22,11 @@ const emptyRow = (): Row => ({ name: '', relation: 'beta', phone: '' });
 
 function rowsFrom(f: FamilyDto): Row[] {
   return f.contacts.length
-    ? f.contacts.map((c) => ({ name: c.name, relation: c.relation || 'other', phone: c.phone.replace(/^\+91/, '') }))
+    ? f.contacts.map((c) => ({
+        name: c.name,
+        relation: c.relation || 'other',
+        phone: c.phone.replace(/^\+91/, ''),
+      }))
     : [emptyRow()];
 }
 
@@ -154,13 +163,18 @@ export function FamilyForm({
                 {s.contactPhone}
               </label>
               <div className="flex items-stretch gap-2">
-                <span className="grid min-w-[3.4rem] place-items-center rounded-xl border-2 border-line bg-surface-2 text-lg" aria-hidden="true">
+                <span
+                  className="grid min-w-[3.4rem] place-items-center rounded-xl border-2 border-line bg-surface-2 text-lg"
+                  aria-hidden="true"
+                >
                   +91
                 </span>
                 <input
                   id={`c-phone-${i}`}
                   value={r.phone}
-                  onChange={(e) => update(i, { phone: e.target.value.replace(/[^\d\s+-]/g, '').slice(0, 16) })}
+                  onChange={(e) =>
+                    update(i, { phone: e.target.value.replace(/[^\d\s+-]/g, '').slice(0, 16) })
+                  }
                   inputMode="tel"
                   autoComplete="off"
                   placeholder="98123 45678"
@@ -176,7 +190,11 @@ export function FamilyForm({
               ) : null}
             </div>
             {rows.length > 1 ? (
-              <Button variant="ghost" icon="trash" onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}>
+              <Button
+                variant="ghost"
+                icon="trash"
+                onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
+              >
                 {s.removeContact}
               </Button>
             ) : null}
@@ -192,7 +210,11 @@ export function FamilyForm({
       <Button type="submit" variant="primary" size="lg" icon="check" disabled={status === 'saving'}>
         {status === 'saving' ? s.saving : s.save}
       </Button>
-      <p role="status" aria-live="polite" className="min-h-[1.5rem] text-center text-lg font-semibold text-low">
+      <p
+        role="status"
+        aria-live="polite"
+        className="min-h-[1.5rem] text-center text-lg font-semibold text-low"
+      >
         {status === 'synced' ? s.saved : status === 'local' ? s.savedLocal : ''}
         {status === 'error' ? <span className="text-high">{s.errorGeneric}</span> : null}
       </p>

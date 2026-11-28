@@ -47,7 +47,10 @@ export function AppProvider({
     setConsented(true);
   }, [lang]);
 
-  const value = useMemo(() => ({ lang, s: t(lang), setLang, consented, acceptConsent }), [lang, setLang, consented, acceptConsent]);
+  const value = useMemo(
+    () => ({ lang, s: t(lang), setLang, consented, acceptConsent }),
+    [lang, setLang, consented, acceptConsent],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

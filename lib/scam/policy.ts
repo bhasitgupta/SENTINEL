@@ -45,7 +45,9 @@ export function buildReadback(v: LLMVerdict | null, lang: AppLanguage): { say: s
   }
   const make = (l: AppLanguage): string => {
     const who = v.callerClaim ? clip(v.callerClaim, 60) : READBACK.unknownCaller[l];
-    const what = v.amount ? fill(READBACK.askedFor[l], { amount: formatInr(v.amount) }) : READBACK.contacted[l];
+    const what = v.amount
+      ? fill(READBACK.askedFor[l], { amount: formatInr(v.amount) })
+      : READBACK.contacted[l];
     const stop = l === 'hi' ? '।' : '.';
     return `${READBACK.intro[l]} ${who} ${what}${stop} ${CONFIRM_SUFFIX[l]}`;
   };
@@ -106,7 +108,8 @@ export function applyPolicy(llm: LLMOutput, rules: RuleResult, ctx: PolicyCtx): 
 
   let step = llm.step;
   if (forceVerdict) step = 'verdict';
-  else if (step === 'verdict') step = 'confirm'; // read-back always comes first
+  else if (step === 'verdict')
+    step = 'confirm'; // read-back always comes first
   else if (step === 'follow_up' && ctx.followUpsAsked >= MAX_FOLLOW_UPS) step = 'confirm';
 
   if (step === 'follow_up') {
@@ -127,7 +130,9 @@ export function applyPolicy(llm: LLMOutput, rules: RuleResult, ctx: PolicyCtx): 
 
   if (step === 'confirm') {
     let { say, tts } =
-      llm.step === 'confirm' ? { say: llm.say, tts: llm.ttsText ?? llm.say } : buildReadback(llm.verdict, lang);
+      llm.step === 'confirm'
+        ? { say: llm.say, tts: llm.ttsText ?? llm.say }
+        : buildReadback(llm.verdict, lang);
     if (isUnsafeAsk(say) || isUnsafeAsk(tts)) {
       say = GENERIC_READBACK[lang];
       tts = ttsForm(GENERIC_READBACK, lang);
@@ -146,7 +151,9 @@ export function applyPolicy(llm: LLMOutput, rules: RuleResult, ctx: PolicyCtx): 
     .map((t) => t.text)
     .join(' ');
   const draft =
-    fromLlm && llm.verdict ? verdictDraftFromLlm(llm.verdict, llm, rules, ctx) : fallbackDraft(rules, lang, userText);
+    fromLlm && llm.verdict
+      ? verdictDraftFromLlm(llm.verdict, llm, rules, ctx)
+      : fallbackDraft(rules, lang, userText);
 
   return finalizeVerdict(draft, {
     language: lang,

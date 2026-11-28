@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
-import { Noto_Sans, Noto_Sans_Devanagari } from 'next/font/google';
+import { Noto_Sans, Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from 'next/font/google';
 import { AppLanguage } from '@/lib/schemas/common';
 import { AppProvider } from '@/components/providers/AppProvider';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
@@ -20,16 +20,26 @@ const notoDeva = Noto_Sans_Devanagari({
   display: 'swap',
 });
 
+// Display face: an Indian print serif (Latin + Devanagari) for headlines and verdicts.
+const tiro = Tiro_Devanagari_Hindi({
+  subsets: ['latin', 'devanagari'],
+  weight: '400',
+  variable: '--font-tiro',
+  display: 'swap',
+});
+
 const appUrl = process.env.APP_URL?.startsWith('http') ? process.env.APP_URL : 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: { default: 'AskFirst · Pehle Poocho', template: '%s · AskFirst' },
-  description: 'A voice guardian older people in India talk to before they pay a suspicious caller. Pehle poocho, phir paisa bhejo.',
+  description:
+    'A voice guardian older people in India talk to before they pay a suspicious caller. Pehle poocho, phir paisa bhejo.',
   applicationName: 'AskFirst',
   openGraph: {
     title: 'AskFirst · Pehle Poocho',
-    description: 'Before you send money, just ask. A voice-first scam guardian in Hindi, Hinglish and English.',
+    description:
+      'Before you send money, just ask. A voice-first scam guardian in Hindi, Hinglish and English.',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -49,7 +59,10 @@ export default async function RootLayout({ children }: { children: ReactNode }):
   const consent = jar.get('af_consent')?.value === '1';
 
   return (
-    <html lang={lang === 'en' ? 'en' : 'hi'} className={`${noto.variable} ${notoDeva.variable}`}>
+    <html
+      lang={lang === 'en' ? 'en' : 'hi'}
+      className={`${noto.variable} ${notoDeva.variable} ${tiro.variable}`}
+    >
       <body>
         <AppProvider initialLang={lang} initialConsent={consent}>
           <SmoothScroll />

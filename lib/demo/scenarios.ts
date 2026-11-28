@@ -84,7 +84,11 @@ export const SCENARIOS: readonly DemoScenario[] = [
       en: "I got an SMS in my bank's name saying my account will be blocked today if I don't update KYC. It has a link.",
     },
     followUpAnswers: [
-      { hinglish: 'Link abhi tak nahi khola.', hi: 'लिंक अभी तक नहीं खोला।', en: 'I have not opened the link yet.' },
+      {
+        hinglish: 'Link abhi tak nahi khola.',
+        hi: 'लिंक अभी तक नहीं खोला।',
+        en: 'I have not opened the link yet.',
+      },
     ],
     confirmAnswer: YES,
     fallback: {
@@ -94,7 +98,8 @@ export const SCENARIOS: readonly DemoScenario[] = [
       amount: null,
       paymentMethod: null,
       callerClaim: 'Bank (SMS)',
-      summary: 'SMS claiming to be from the bank threatened an account block today and sent a KYC update link.',
+      summary:
+        'SMS claiming to be from the bank threatened an account block today and sent a KYC update link.',
     },
   },
   {
@@ -160,7 +165,8 @@ export const SCENARIOS: readonly DemoScenario[] = [
       amount: 20000,
       paymentMethod: 'UPI (PhonePe)',
       callerClaim: "Someone about the user's son",
-      summary: "Caller from a new number claimed the user's son had an accident; user sent ₹20,000 via PhonePe.",
+      summary:
+        "Caller from a new number claimed the user's son had an accident; user sent ₹20,000 via PhonePe.",
     },
   },
 ];

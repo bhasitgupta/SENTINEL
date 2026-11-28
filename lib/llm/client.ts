@@ -21,9 +21,7 @@ export interface ChatArgs<T> {
 }
 
 const CompletionSchema = z.object({
-  choices: z
-    .array(z.object({ message: z.object({ content: z.string().nullable().optional() }) }))
-    .min(1),
+  choices: z.array(z.object({ message: z.object({ content: z.string().nullable().optional() }) })).min(1),
 });
 
 let responseFormatUnsupported = false;
@@ -63,7 +61,9 @@ async function post(messages: Message[], args: ChatArgs<unknown>, useFormat: boo
       model: env.LLM_MODEL,
       messages,
       temperature: args.temperature ?? 0.2,
-      max_tokens: 500,
+      // Reasoning models (e.g. gpt-oss) count hidden reasoning tokens against this budget.
+      max_tokens: env.LLM_REASONING_EFFORT ? 800 : 500,
+      ...(env.LLM_REASONING_EFFORT ? { reasoning_effort: env.LLM_REASONING_EFFORT } : {}),
       ...(useFormat ? { response_format: { type: 'json_object' } } : {}),
     }),
     signal,
@@ -128,7 +128,10 @@ export async function chatJSON<T>(args: ChatArgs<T>): Promise<T> {
       const parsed = args.schema.safeParse(candidate);
       if (parsed.success) return parsed.data;
       log.warn('llm_invalid_json', { attempt: parseAttempt });
-      messages.push({ role: 'assistant', content: content.slice(0, 2000) }, { role: 'user', content: JSON_ONLY_NUDGE });
+      messages.push(
+        { role: 'assistant', content: content.slice(0, 2000) },
+        { role: 'user', content: JSON_ONLY_NUDGE },
+      );
     }
     throw new Error('LLM returned invalid JSON twice');
   } catch (e) {

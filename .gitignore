@@ -31,7 +31,7 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 .vercel
-.claude/settings.local.json
+.claude/
 
 # eval output can contain model text
 eval/results*.json

@@ -43,7 +43,7 @@ export function Sheet({
       onClick={(e) => {
         if (dismissible && e.target === ref.current) onClose();
       }}
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[1.75rem] border border-b-0 border-line-strong bg-surface p-0 text-ink backdrop:bg-black/75 backdrop:backdrop-blur-sm open:animate-fade-up sm:mx-auto sm:mb-auto sm:max-w-xl sm:rounded-[1.75rem] sm:border-b"
+      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[1.75rem] border border-b-0 border-line-strong bg-surface p-0 text-ink backdrop:bg-black/75 backdrop:backdrop-blur-sm open:animate-sheet-up sm:open:animate-fade-up sm:mx-auto sm:mb-auto sm:max-w-xl sm:rounded-[1.75rem] sm:border-b"
     >
       <div className="mx-auto max-w-xl px-5 pt-3 pb-8">
         <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-line-strong" aria-hidden="true" />

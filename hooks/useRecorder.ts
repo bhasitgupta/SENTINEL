@@ -96,7 +96,11 @@ export function useRecorder(opts: { maxMs?: number; onAutoStop?: (r: RecorderRes
 
   const start = useCallback(async (): Promise<void> => {
     if (recRef.current) return;
-    if (typeof window === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    if (
+      typeof window === 'undefined' ||
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === 'undefined'
+    ) {
       throw new RecorderFailure('unsupported');
     }
     setState('requesting');
@@ -123,7 +127,8 @@ export function useRecorder(opts: { maxMs?: number; onAutoStop?: (r: RecorderRes
     // Live level meter (~60 fps, cheap) for the ring and the 3D orb.
     try {
       const AC: typeof AudioContext =
-        window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AC();
       ctxRef.current = ctx;
       const analyser = ctx.createAnalyser();

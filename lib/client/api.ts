@@ -77,7 +77,10 @@ export const api = {
     return request('/api/analyze', AnalyzeResponse, { json: req, timeoutMs: 28_000 });
   },
   speak(text: string, language: AppLanguage): Promise<SpeakResponse> {
-    return request('/api/speak', SpeakResponse, { json: { text: text.slice(0, 600), language }, timeoutMs: 15_000 });
+    return request('/api/speak', SpeakResponse, {
+      json: { text: text.slice(0, 600), language },
+      timeoutMs: 15_000,
+    });
   },
   saveCheck(body: NewCheckInput): Promise<{ id: string }> {
     return request('/api/checks', SaveCheckResponse, { json: body });

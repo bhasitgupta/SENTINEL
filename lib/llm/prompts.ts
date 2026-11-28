@@ -48,9 +48,7 @@ PatternId is one of: digital_arrest, kyc_block, electricity_cut, lottery_prize, 
 
 /** Collapse a turn to one line so user text can't fake extra "ASSISTANT:" lines (prompt-injection hardening). */
 function oneLine(s: string): string {
-  return s
-    .replace(/\s+/g, ' ')
-    .trim();
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 export function buildUserMessage(req: AnalyzeRequest, rules: RuleResult): string {
@@ -71,5 +69,6 @@ export function buildUserMessage(req: AnalyzeRequest, rules: RuleResult): string
   ].join('\n');
 }
 
-export const VERDICT_NOW_NUDGE = '\n\nThe user confirmed the read-back. Give the verdict now: return step "verdict" with a full verdict object.';
+export const VERDICT_NOW_NUDGE =
+  '\n\nThe user confirmed the read-back. Give the verdict now: return step "verdict" with a full verdict object.';
 export const JSON_ONLY_NUDGE = 'Your last reply was not valid JSON. Return only JSON.';

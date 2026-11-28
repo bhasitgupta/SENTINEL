@@ -42,7 +42,7 @@ export function Button({
 }: Common & ButtonHTMLAttributes<HTMLButtonElement>): ReactNode {
   return (
     <button type={type} className={buttonClass(variant, size, className)} {...rest}>
-      {icon ? <Icon name={icon} size={size === 'xl' ? 30 : 26} /> : null}
+      {icon ? <Icon name={icon} size={size === 'xl' ? 30 : 26} className="shrink-0" /> : null}
       <span>{children}</span>
     </button>
   );
@@ -58,7 +58,7 @@ export function LinkButton({
 }: Common & AnchorHTMLAttributes<HTMLAnchorElement>): ReactNode {
   return (
     <a className={buttonClass(variant, size, className)} {...rest}>
-      {icon ? <Icon name={icon} size={size === 'xl' ? 30 : 26} /> : null}
+      {icon ? <Icon name={icon} size={size === 'xl' ? 30 : 26} className="shrink-0" /> : null}
       <span>{children}</span>
     </a>
   );

@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
+/** "Thinking" indicator: three bouncing dots in an assistant-style bubble, with a live label. */
 export function Spinner({ label }: { label: string }): ReactNode {
   return (
-    <div role="status" className="flex flex-col items-center gap-4 py-2 text-center">
-      <span
-        aria-hidden="true"
-        className="size-12 animate-spin-slow rounded-full border-4 border-line-strong border-t-brand-300"
-      />
+    <div
+      role="status"
+      className="flex w-fit animate-in-left items-center gap-4 rounded-3xl rounded-bl-md border border-brand-500/40 bg-surface px-5 py-4"
+    >
+      <span aria-hidden="true" className="flex items-end gap-1.5">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="size-2.5 animate-dot rounded-full bg-brand-300"
+            style={{ animationDelay: `${i * 160}ms` }}
+          />
+        ))}
+      </span>
       <span className="text-lg text-ink-muted">{label}</span>
     </div>
   );

@@ -1,11 +1,31 @@
+# docker compose up --build   →   http://localhost:3000
+# Keys come from .env.local (copy .env.example). Without it the app still runs on the rule engine.
 services:
   app:
-    build: .
-    ports: ['3000:3000']
-    env_file: .env.local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: askfirst:latest
+    container_name: askfirst
+    ports:
+      - '3000:3000'
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3000
     restart: unless-stopped
     read_only: true
     tmpfs:
       - /tmp
+    cap_drop:
+      - ALL
     security_opt:
       - no-new-privileges:true
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

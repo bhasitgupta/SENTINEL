@@ -27,7 +27,10 @@ const defaultDeps: AnalyzerDeps = {
  * Orchestrates one analyze turn (BACKEND_STRUCTURE: lib/scam/analyzer.ts):
  * rules → LLM → policy, with rule-only and demo fallbacks so a verdict is always produced.
  */
-export async function analyze(req: AnalyzeRequest, deps: Partial<AnalyzerDeps> = {}): Promise<AnalyzeResponse> {
+export async function analyze(
+  req: AnalyzeRequest,
+  deps: Partial<AnalyzerDeps> = {},
+): Promise<AnalyzeResponse> {
   const d: AnalyzerDeps = { ...defaultDeps, ...deps };
   const userText = req.turns
     .filter((t) => t.role === 'user')

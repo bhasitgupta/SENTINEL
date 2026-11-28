@@ -16,7 +16,8 @@ export class InMemoryRepo implements Repo {
   async saveCheck(deviceId: string, c: NewCheck): Promise<{ id: string }> {
     const existing = this.checks.get(c.checkId);
     if (existing) {
-      if (existing.deviceId !== deviceId) throw new ApiError('VALIDATION_ERROR', { message: 'Check id in use' });
+      if (existing.deviceId !== deviceId)
+        throw new ApiError('VALIDATION_ERROR', { message: 'Check id in use' });
       return { id: c.checkId };
     }
     this.seq += 1;
@@ -34,7 +35,11 @@ export class InMemoryRepo implements Repo {
     return { id: c.checkId };
   }
 
-  async updateCheck(deviceId: string, id: string, patch: { familyAlerted?: boolean; helpful?: boolean }): Promise<void> {
+  async updateCheck(
+    deviceId: string,
+    id: string,
+    patch: { familyAlerted?: boolean; helpful?: boolean },
+  ): Promise<void> {
     const row = this.checks.get(id);
     if (!row || row.deviceId !== deviceId) throw new ApiError('NOT_FOUND');
     if (patch.familyAlerted !== undefined) row.familyAlerted = patch.familyAlerted;

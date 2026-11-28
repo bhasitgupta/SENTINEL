@@ -31,7 +31,8 @@ describe('wav encoding', () => {
 });
 
 describe('wavInfo', () => {
-  const wavOf = (seconds: number): Uint8Array => encodeWavBytes(new Float32Array(Math.round(16000 * seconds)));
+  const wavOf = (seconds: number): Uint8Array =>
+    encodeWavBytes(new Float32Array(Math.round(16000 * seconds)));
 
   it('computes duration from the header', () => {
     expect(parseWav(wavOf(5)).durationMs).toBe(5000);
@@ -82,5 +83,26 @@ describe('stt helpers', () => {
   it('flags transcripts under 3 words as unclear', () => {
     expect(cleanTranscript('  haan  ji ').unclear).toBe(true);
     expect(cleanTranscript('CBI wale ne call kiya').unclear).toBe(false);
+  });
+});
+
+describe('STT provider order', () => {
+  it('Sarvam first by default, Groq as fallback; only configured providers', async () => {
+    const { sttOrder } = await import('@/lib/voice/stt');
+    expect(sttOrder({ SARVAM_API_KEY: 's', GROQ_API_KEY: 'g' })).toEqual(['sarvam', 'groq']);
+    expect(sttOrder({ SARVAM_API_KEY: 's', GROQ_API_KEY: 'g', STT_PROVIDER: 'groq' })).toEqual([
+      'groq',
+      'sarvam',
+    ]);
+    expect(sttOrder({ GROQ_API_KEY: 'g' })).toEqual(['groq']);
+    expect(sttOrder({})).toEqual([]);
+  });
+
+  it('Whisper params per language', async () => {
+    const { groqSttParams } = await import('@/lib/voice/groqStt');
+    expect(groqSttParams('en')).toEqual({ language: 'en' });
+    expect(groqSttParams('hi')).toEqual({ language: 'hi' });
+    expect(groqSttParams('hinglish').language).toBe('hi');
+    expect(groqSttParams('hinglish').prompt).toBeTruthy();
   });
 });

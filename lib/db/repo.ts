@@ -62,7 +62,12 @@ export class SupabaseRepo implements Repo {
     });
     if (error?.code === '23505') {
       // Idempotent retry from the same device is fine; another device's id is not.
-      const { data } = await this.db.from('checks').select('id').eq('id', c.checkId).eq('device_id', deviceId).maybeSingle();
+      const { data } = await this.db
+        .from('checks')
+        .select('id')
+        .eq('id', c.checkId)
+        .eq('device_id', deviceId)
+        .maybeSingle();
       if (data) return { id: c.checkId };
       throw new ApiError('VALIDATION_ERROR', { message: 'Check id in use' });
     }
@@ -70,11 +75,20 @@ export class SupabaseRepo implements Repo {
     return { id: c.checkId };
   }
 
-  async updateCheck(deviceId: string, id: string, patch: { familyAlerted?: boolean; helpful?: boolean }): Promise<void> {
+  async updateCheck(
+    deviceId: string,
+    id: string,
+    patch: { familyAlerted?: boolean; helpful?: boolean },
+  ): Promise<void> {
     const row: Record<string, boolean> = {};
     if (patch.familyAlerted !== undefined) row.family_alerted = patch.familyAlerted;
     if (patch.helpful !== undefined) row.helpful = patch.helpful;
-    const { data, error } = await this.db.from('checks').update(row).eq('id', id).eq('device_id', deviceId).select('id');
+    const { data, error } = await this.db
+      .from('checks')
+      .update(row)
+      .eq('id', id)
+      .eq('device_id', deviceId)
+      .select('id');
     if (error) dbFail('updateCheck', error);
     if (!data || data.length === 0) throw new ApiError('NOT_FOUND');
   }
@@ -87,13 +101,20 @@ export class SupabaseRepo implements Repo {
       .order('created_at', { ascending: false })
       .limit(Math.min(Math.max(limit, 1), 50));
     if (error) dbFail('listChecks', error);
-    return z.array(DbCheck).parse(data ?? []).map(toCheckRow);
+    return z
+      .array(DbCheck)
+      .parse(data ?? [])
+      .map(toCheckRow);
   }
 
   async getFamily(deviceId: string): Promise<FamilyDto> {
     const [p, c] = await Promise.all([
       this.db.from('profiles').select('name, language').eq('device_id', deviceId).maybeSingle(),
-      this.db.from('family_contacts').select('id, name, relation, phone_e164, position').eq('device_id', deviceId).order('position'),
+      this.db
+        .from('family_contacts')
+        .select('id, name, relation, phone_e164, position')
+        .eq('device_id', deviceId)
+        .order('position'),
     ]);
     if (p.error) dbFail('getFamily.profile', p.error);
     if (c.error) dbFail('getFamily.contacts', c.error);
@@ -130,7 +151,10 @@ export class SupabaseRepo implements Repo {
   }
 
   async ping(): Promise<'ok' | 'down'> {
-    const { error } = await this.db.from('profiles').select('device_id', { head: true, count: 'exact' }).limit(1);
+    const { error } = await this.db
+      .from('profiles')
+      .select('device_id', { head: true, count: 'exact' })
+      .limit(1);
     return error ? 'down' : 'ok';
   }
 }

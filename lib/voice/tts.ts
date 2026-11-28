@@ -91,7 +91,9 @@ export async function synthesize(
   const speakable = toSpeakable(text, lang);
   if (!speakable) throw new ApiError('VALIDATION_ERROR', { message: 'Nothing to speak' });
   const key = createHash('sha1')
-    .update(`${env.SARVAM_TTS_MODEL}|${env.SARVAM_TTS_SPEAKER ?? ''}|${env.SARVAM_TTS_PACE}|${lang}|${speakable}`)
+    .update(
+      `${env.SARVAM_TTS_MODEL}|${env.SARVAM_TTS_SPEAKER ?? ''}|${env.SARVAM_TTS_PACE}|${lang}|${speakable}`,
+    )
     .digest('hex');
 
   const hit = cacheGet(key);
