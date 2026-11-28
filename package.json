@@ -12,7 +12,7 @@
     "build": "next build",
     "start": "next start",
     "mobile:assets": "node scripts/mobile-assets.mjs",
-    "mobile:sync": "node scripts/mobile-sync.mjs",
+    "mobile:build": "node scripts/mobile-sync.mjs",
     "mobile:android": "node scripts/mobile-sync.mjs android && npx cap open android",
     "mobile:ios": "node scripts/mobile-sync.mjs ios && npx cap open ios",
     "lint": "eslint . --max-warnings=0",
@@ -27,6 +27,8 @@
     "eval:ci": "tsx --conditions=react-server scripts/eval.mts"
   },
   "dependencies": {
+    "@capacitor-community/speech-recognition": "7.0.1",
+    "@capacitor-community/text-to-speech": "8.0.2",
     "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3",

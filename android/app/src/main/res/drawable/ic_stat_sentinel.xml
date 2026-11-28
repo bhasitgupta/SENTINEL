@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome Sentinel mark (shield + voice waveform) for the status bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,3L41,9.2V22c0,10.6 -7.2,18.6 -17,22.6C14.2,40.6 7,32.6 7,22V9.2L24,3ZM15,20a1.5,1.5 0,0 0,-1.5 1.5v3a1.5,1.5 0,0 0,3 0v-3A1.5,1.5 0,0 0,15 20ZM19.5,16.5a1.5,1.5 0,0 0,-1.5 1.5v10a1.5,1.5 0,0 0,3 0V18A1.5,1.5 0,0 0,19.5 16.5ZM24,12.5a1.5,1.5 0,0 0,-1.5 1.5v18a1.5,1.5 0,0 0,3 0V14A1.5,1.5 0,0 0,24 12.5ZM28.5,16.5a1.5,1.5 0,0 0,-1.5 1.5v10a1.5,1.5 0,0 0,3 0V18A1.5,1.5 0,0 0,28.5 16.5ZM33,20a1.5,1.5 0,0 0,-1.5 1.5v3a1.5,1.5 0,0 0,3 0v-3A1.5,1.5 0,0 0,33 20Z" />
+</vector>

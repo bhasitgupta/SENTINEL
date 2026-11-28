@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { AppLanguage } from '@/lib/schemas/common';
-import { getDeviceId, saveConsent, saveLanguage } from '@/lib/client/device';
+import { getDeviceId, saveConsent, saveLanguage, readStoredPrefs } from '@/lib/client/device';
 import { t, type UiStrings } from '@/lib/i18n/strings';
 
 interface AppCtx {
@@ -30,6 +30,12 @@ export function AppProvider({
 
   useEffect(() => {
     getDeviceId(); // FR-02: create the device id on first visit
+    // Static native bundle: restore choices saved on the device (the website gets them from cookies).
+    if (process.env.NEXT_PUBLIC_TARGET === 'mobile') {
+      const saved = readStoredPrefs();
+      if (saved.lang) setLangState(saved.lang);
+      if (saved.consent) setConsented(true);
+    }
   }, []);
 
   useEffect(() => {

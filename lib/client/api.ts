@@ -14,6 +14,12 @@ import {
 import { FamilyDto, type FamilyInputRaw } from '@/lib/schemas/family';
 import { getDeviceId } from './device';
 
+/**
+ * Where the API lives. Empty on the website (same origin); the native app is a static bundle and
+ * sets NEXT_PUBLIC_API_BASE to the live Sentinel URL at build time. Not a secret: it is a public URL.
+ */
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE ?? '').replace(/\/+$/, '');
+
 /** Client-side API error with the server's code (API_SPEC error envelope). */
 export class ClientApiError extends Error {
   constructor(
@@ -41,7 +47,7 @@ async function request<T>(
 
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await fetch(`${API_BASE}${path}`, {
       method: init.method ?? (body ? 'POST' : 'GET'),
       headers,
       body,

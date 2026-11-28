@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { createLogger, type Logger } from '@/lib/log';
 import { softConfig } from '@/lib/env';
 import { ApiError, isApiError } from './errors';
+import { isAppOrigin } from './cors';
 import { createRateLimiter, type RateLimiter } from './rateLimit';
 
 type BodyKind = 'json' | 'multipart' | 'none';
@@ -59,6 +60,8 @@ export function clientIp(req: Request): string {
 
 /** Blocks cross-site browser requests to state-changing endpoints (CSRF defence in depth). */
 function assertSameOrigin(req: Request): void {
+  // Sentinel's native apps call cross-origin from their own WebView origin (see lib/http/cors.ts).
+  if (isAppOrigin(req.headers.get('origin'))) return;
   if (req.method === 'GET' || req.method === 'HEAD') return;
   if (req.headers.get('sec-fetch-site') === 'cross-site') throw new ApiError('FORBIDDEN');
   const origin = req.headers.get('origin');

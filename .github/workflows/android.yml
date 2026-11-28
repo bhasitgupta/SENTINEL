@@ -5,6 +5,10 @@ on:
     paths:
       - 'android/**'
       - 'mobile/**'
+      - 'app/**'
+      - 'components/**'
+      - 'hooks/**'
+      - 'lib/**'
       - 'capacitor.config.ts'
       - 'package.json'
       - 'package-lock.json'
@@ -23,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Repository variable APP_URL = your live Sentinel URL (falls back to the config default).
-      SENTINEL_APP_URL: ${{ vars.APP_URL }}
+      # Repository variable APP_URL = the live Sentinel API (falls back to the default in scripts/mobile-sync.mjs).
+      SENTINEL_API_URL: ${{ vars.APP_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,13 +36,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci
-      - name: Sync web config into the Android project
+      - name: Build the app UI bundle and copy it into the Android project
         run: node scripts/mobile-sync.mjs android
-      - name: Build debug APK
+      - name: Unit tests (fraud scorer) and debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Sentinel-debug.apk
       - uses: actions/upload-artifact@v4

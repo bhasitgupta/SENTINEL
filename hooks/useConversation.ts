@@ -19,6 +19,14 @@ import { t } from '@/lib/i18n/strings';
 import { MAX_CORRECTIONS } from '@/lib/scam/constants';
 import { useAudioPlayer } from './useAudioPlayer';
 import { languageToFollow } from '@/lib/voice/spokenLanguage';
+import {
+  isNativeApp,
+  listenOnce,
+  NativeVoiceUnavailable,
+  speakNative,
+  stopListening,
+  stopSpeakingNative,
+} from '@/lib/native/voice';
 import { RecorderFailure, useRecorder, type RecorderResult, type RecorderState } from './useRecorder';
 
 const MIN_MS = 1500;
@@ -71,6 +79,11 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
   const [live, setLive] = useState('');
   const onLanguageRef = useRef(onLanguage);
   onLanguageRef.current = onLanguage;
+  // Native app: phone speech recogniser + phone voice (see lib/native/voice.ts).
+  const [nativeSpeaking, setNativeSpeaking] = useState(false);
+  const nativeListening = useRef(false);
+  const nativeToken = useRef(0);
+  const nativeListenBroken = useRef(false);
 
   const dispatch = useCallback((a: Action): void => {
     ref.current = reducer(ref.current, a);
@@ -89,6 +102,19 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
     async (s: Spoken): Promise<void> => {
       setLive(s.say);
       const lang = ref.current.language;
+      if (isNativeApp()) {
+        // The phone's own voice: natural, instant and works offline.
+        player.stop();
+        setNativeSpeaking(true);
+        try {
+          await speakNative(s.tts, lang);
+        } catch {
+          /* no voice installed: the text is on screen */
+        } finally {
+          setNativeSpeaking(false);
+        }
+        return;
+      }
       try {
         const r = await api.speak(s.tts, lang);
         await player.play(r.audioBase64, r.mimeType);
@@ -272,6 +298,33 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
   const startRecording = useCallback(async (): Promise<void> => {
     player.unlock();
     player.stop();
+    void stopSpeakingNative();
+    if (isNativeApp() && !nativeListenBroken.current) {
+      const token = ++nativeToken.current;
+      nativeListening.current = true;
+      dispatch({ type: 'START_RECORDING' });
+      try {
+        const text = await listenOnce(ref.current.language);
+        nativeListening.current = false;
+        if (token !== nativeToken.current) return;
+        if (!text) unclear();
+        else {
+          dispatch({ type: 'TRANSCRIBING' });
+          handleUserText(text);
+        }
+        return;
+      } catch (e) {
+        nativeListening.current = false;
+        if (token !== nativeToken.current) return;
+        if (!(e instanceof NativeVoiceUnavailable)) {
+          unclear();
+          return;
+        }
+        // No phone recogniser or permission refused: record audio and use the server instead.
+        nativeListenBroken.current = true;
+        dispatch({ type: 'CANCEL_RECORDING' });
+      }
+    }
     try {
       await recorder.start();
       dispatch({ type: 'START_RECORDING' });
@@ -279,9 +332,13 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
       const kind = e instanceof RecorderFailure ? e.kind : 'failed';
       dispatch({ type: 'ERROR', code: `MIC_${kind.toUpperCase()}`, retryable: false });
     }
-  }, [dispatch, player, recorder]);
+  }, [dispatch, handleUserText, player, recorder, unclear]);
 
   const stopRecording = useCallback(async (): Promise<void> => {
+    if (nativeListening.current) {
+      await stopListening(); // the pending listenOnce() resolves with what was heard
+      return;
+    }
     const r = await recorder.stop();
     await handleRecording(r);
   }, [handleRecording, recorder]);
@@ -289,12 +346,17 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
   return {
     state,
     live,
-    isSpeaking: player.isPlaying,
+    isSpeaking: player.isPlaying || nativeSpeaking,
     recorderState: recorder.state,
     elapsedMs: recorder.elapsedMs,
     startRecording,
     stopRecording,
     cancelRecording: () => {
+      if (nativeListening.current) {
+        nativeToken.current += 1;
+        nativeListening.current = false;
+        void stopListening();
+      }
       recorder.cancel();
       dispatch({ type: 'CANCEL_RECORDING' });
     },
@@ -312,7 +374,10 @@ export function useConversation(language: AppLanguage, onLanguage?: (l: AppLangu
     replay: () => {
       if (ref.current.lastSpoken) void speak(ref.current.lastSpoken);
     },
-    stopSpeaking: () => player.stop(),
+    stopSpeaking: () => {
+      player.stop();
+      void stopSpeakingNative();
+    },
     retry: () => {
       const f = retryRef.current;
       retryRef.current = null;

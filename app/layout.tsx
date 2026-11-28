@@ -47,9 +47,11 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
-  const jar = await cookies();
-  const lang = AppLanguage.catch('hinglish').parse(jar.get('af_lang')?.value);
-  const consent = jar.get('af_consent')?.value === '1';
+  // The native app is a static bundle (no request cookies); it restores language and consent
+  // from device storage on start (AppProvider).
+  const jar = process.env.NEXT_PUBLIC_TARGET === 'mobile' ? null : await cookies();
+  const lang = AppLanguage.catch('hinglish').parse(jar?.get('af_lang')?.value);
+  const consent = jar?.get('af_consent')?.value === '1';
 
   return (
     <html lang={lang === 'en' ? 'en' : 'hi'}>

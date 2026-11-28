@@ -20,6 +20,26 @@
             </intent-filter>
         </activity>
 
+        <!-- Sentinel guard: checks incoming SMS on the phone for fraud (text never leaves the phone). -->
+        <receiver
+            android:name=".guard.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Sentinel guard: warns about unknown callers (never blocks, never hears the call). -->
+        <service
+            android:name=".guard.SentinelCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -35,6 +55,15 @@
     <!-- Sentinel listens to the user describing a suspicious call (audio is never stored). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Fraud guard: read incoming / recent SMS on the phone, contacts to skip known callers,
+         notifications for alerts, and a warning card over the call screen. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <!-- tel:1930 and WhatsApp links open other apps (Android 11+ package visibility). -->
     <queries>
         <intent>

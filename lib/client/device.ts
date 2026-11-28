@@ -46,6 +46,13 @@ export function getDeviceId(): string {
   return id;
 }
 
+/** Language and consent saved on this device (used by the native app, which has no server cookies). */
+export function readStoredPrefs(): { lang: AppLanguage | null; consent: boolean } {
+  const raw = safeGet(LANG_KEY) ?? readCookie(LANG_KEY);
+  const lang = raw === 'hi' || raw === 'hinglish' || raw === 'en' ? raw : null;
+  return { lang, consent: (safeGet(CONSENT_KEY) ?? readCookie(CONSENT_KEY)) === '1' };
+}
+
 export function saveLanguage(lang: AppLanguage): void {
   safeSet(LANG_KEY, lang);
   setCookie(LANG_KEY, lang);
