@@ -1,0 +1,9 @@
+# Default gitleaks rules plus an allowlist for the obviously fake keys used in unit tests.
+title = "Sentinel gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dummy test fixtures, not credentials"
+regexes = ['''^(sk|gsk|llm)_test_1234567890$''']
