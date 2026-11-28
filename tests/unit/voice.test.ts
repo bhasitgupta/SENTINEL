@@ -77,8 +77,8 @@ describe('speakable', () => {
 describe('stt helpers', () => {
   it('maps languages to Sarvam params', () => {
     expect(sttParams('hinglish')).toEqual({ mode: 'codemix', languageCode: 'unknown' });
-    expect(sttParams('hi')).toEqual({ mode: 'transcribe', languageCode: 'hi-IN' });
-    expect(sttParams('en')).toEqual({ mode: 'transcribe', languageCode: 'en-IN' });
+    expect(sttParams('hi')).toEqual({ mode: 'transcribe', languageCode: 'unknown' });
+    expect(sttParams('en')).toEqual({ mode: 'transcribe', languageCode: 'unknown' });
   });
   it('flags transcripts under 3 words as unclear', () => {
     expect(cleanTranscript('  haan  ji ').unclear).toBe(true);
@@ -100,9 +100,80 @@ describe('STT provider order', () => {
 
   it('Whisper params per language', async () => {
     const { groqSttParams } = await import('@/lib/voice/groqStt');
-    expect(groqSttParams('en')).toEqual({ language: 'en' });
-    expect(groqSttParams('hi')).toEqual({ language: 'hi' });
+    expect(groqSttParams('en').language).toBe('en');
+    expect(groqSttParams('hi').language).toBe('hi');
     expect(groqSttParams('hinglish').language).toBe('hi');
-    expect(groqSttParams('hinglish').prompt).toBeTruthy();
+    expect(groqSttParams('hinglish').prompt).toMatch(/OTP/);
+    expect(groqSttParams('hi').prompt).toMatch(/[\u0900-\u097F]/);
+  });
+
+  it('Whisper retry and hallucination guards', async () => {
+    const { needsForcedRetry, isHallucination } = await import('@/lib/voice/groqStt');
+    expect(needsForcedRetry('بینک', 'urdu')).toBe(true);
+    expect(needsForcedRetry('Bank ne call kiya', 'nepali')).toBe(true);
+    expect(needsForcedRetry('Bank ne call kiya', 'hindi')).toBe(false);
+    expect(needsForcedRetry('The bank called', 'English')).toBe(false);
+    expect(isHallucination('Thank you.')).toBe(true);
+    expect(isHallucination('धन्यवाद।')).toBe(true);
+    expect(isHallucination('Thank you, the bank asked for my OTP')).toBe(false);
+  });
+});
+
+describe('spoken language', () => {
+  it('tells English, Hinglish and Hindi apart', async () => {
+    const { spokenLanguage } = await import('@/lib/voice/spokenLanguage');
+    expect(spokenLanguage('A man from my bank asked for the OTP', 'english')).toBe('en');
+    expect(spokenLanguage('Bank wale ne OTP maanga aur bola account band ho jayega', 'english')).toBe(
+      'hinglish',
+    );
+    expect(spokenLanguage('CBI wale ne video call kiya', 'hindi')).toBe('hinglish');
+    expect(spokenLanguage('बैंक वाले ने ओटीपी मांगा', 'hindi')).toBe('hi');
+    expect(spokenLanguage('Hello there friend', null)).toBeNull();
+    expect(spokenLanguage('', 'english')).toBeNull();
+  });
+
+  it('follows only across the English / Hindi-family line', async () => {
+    const { languageToFollow } = await import('@/lib/voice/spokenLanguage');
+    expect(languageToFollow('hinglish', 'en')).toBe('en');
+    expect(languageToFollow('en', 'hi')).toBe('hi');
+    expect(languageToFollow('en', 'hinglish')).toBe('hinglish');
+    expect(languageToFollow('hinglish', 'hi')).toBeNull();
+    expect(languageToFollow('hi', 'hinglish')).toBeNull();
+    expect(languageToFollow('en', null)).toBeNull();
+  });
+});
+
+describe('browser voice choice', () => {
+  const v = (name: string, lang: string, localService = true) => ({ name, lang, localService });
+  it('prefers natural female voices over the first robotic one', async () => {
+    const { pickVoice } = await import('@/lib/client/voices');
+    const hi = [
+      v('Microsoft Hemant - Hindi (India)', 'hi-IN'),
+      v('Microsoft Kalpana - Hindi (India)', 'hi-IN'),
+      v('Microsoft Swara Online (Natural) - Hindi (India)', 'hi-IN', false),
+    ];
+    expect(pickVoice(hi, 'hi')?.name).toMatch(/Swara/);
+    expect(pickVoice(hi, 'hinglish')?.name).toMatch(/Swara/);
+    const en = [
+      v('Microsoft Ravi - English (India)', 'en-IN'),
+      v('Google UK English Male', 'en-GB', false),
+      v('Microsoft Neerja Online (Natural) - English (India)', 'en-IN', false),
+    ];
+    expect(pickVoice(en, 'en')?.name).toMatch(/Neerja/);
+    expect(pickVoice([v('Google हिन्दी', 'hi-IN', false), v('Microsoft Hemant', 'hi-IN')], 'hi')?.name).toBe(
+      'Google हिन्दी',
+    );
+    expect(pickVoice([v('Thomas', 'fr-FR')], 'en')).toBeNull();
+  });
+
+  it('splits long text into sentence chunks', async () => {
+    const { speechChunks } = await import('@/lib/client/voices');
+    expect(speechChunks('Yeh dhokha hai. Phone kaat dijiye! 1930 par call karein.')).toEqual([
+      'Yeh dhokha hai.',
+      'Phone kaat dijiye!',
+      '1930 par call karein.',
+    ]);
+    const long = speechChunks('a '.repeat(200), 50);
+    expect(long.every((c) => c.length <= 50)).toBe(true);
   });
 });

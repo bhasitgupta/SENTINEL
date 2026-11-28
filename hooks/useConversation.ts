@@ -18,6 +18,7 @@ import { FIXED_PROMPTS, ttsForm, type FixedPromptKey } from '@/lib/i18n/prompts'
 import { t } from '@/lib/i18n/strings';
 import { MAX_CORRECTIONS } from '@/lib/scam/constants';
 import { useAudioPlayer } from './useAudioPlayer';
+import { languageToFollow } from '@/lib/voice/spokenLanguage';
 import { RecorderFailure, useRecorder, type RecorderResult, type RecorderState } from './useRecorder';
 
 const MIN_MS = 1500;
@@ -53,7 +54,12 @@ function errorCode(e: unknown): { code: string; retryable: boolean } {
 }
 
 /** Orchestrates talk → transcript → analyze → speak (FRONTEND_STRUCTURE: useConversation). */
-export function useConversation(language: AppLanguage): Conversation {
+/**
+ * @param language     the app language chosen by the user
+ * @param onLanguage   called when the person speaks a different language (English vs Hindi/Hinglish),
+ *                     so the answer, the voice and the screen follow what they actually speak
+ */
+export function useConversation(language: AppLanguage, onLanguage?: (l: AppLanguage) => void): Conversation {
   const player = useAudioPlayer();
   const [state, setState] = useState<ConvState>(() =>
     initialState('00000000-0000-4000-8000-000000000000', language),
@@ -63,6 +69,8 @@ export function useConversation(language: AppLanguage): Conversation {
   const retryRef = useRef<(() => void) | null>(null);
   const demoTimer = useRef<number | null>(null);
   const [live, setLive] = useState('');
+  const onLanguageRef = useRef(onLanguage);
+  onLanguageRef.current = onLanguage;
 
   const dispatch = useCallback((a: Action): void => {
     ref.current = reducer(ref.current, a);
@@ -85,7 +93,7 @@ export function useConversation(language: AppLanguage): Conversation {
         const r = await api.speak(s.tts, lang);
         await player.play(r.audioBase64, r.mimeType);
       } catch {
-        await player.speakFallback(s.tts, lang).catch(() => undefined);
+        await player.speakFallback(s.tts, lang, s.say).catch(() => undefined);
       }
     },
     [player],
@@ -205,8 +213,16 @@ export function useConversation(language: AppLanguage): Conversation {
       try {
         const tr = await api.transcribe(r.wav, ref.current.language);
         if (g !== gen.current) return;
-        if (tr.unclear || !tr.transcript) unclear();
-        else handleUserText(tr.transcript);
+        if (tr.unclear || !tr.transcript) {
+          unclear();
+          return;
+        }
+        const follow = languageToFollow(ref.current.language, tr.spokenLanguage);
+        if (follow) {
+          dispatch({ type: 'SET_LANGUAGE', language: follow });
+          onLanguageRef.current?.(follow);
+        }
+        handleUserText(tr.transcript);
       } catch (e) {
         if (g !== gen.current) return;
         const err = errorCode(e);

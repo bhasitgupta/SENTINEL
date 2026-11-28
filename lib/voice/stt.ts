@@ -5,6 +5,7 @@ import { ApiError } from '@/lib/http/errors';
 import type { AppLanguage } from '@/lib/schemas/common';
 import { log } from '@/lib/log';
 import { groqTranscribe } from './groqStt';
+import { spokenLanguage } from './spokenLanguage';
 import { sarvamFetch, voiceEnv } from './sarvamClient';
 
 const SttResponse = z.object({
@@ -12,11 +13,13 @@ const SttResponse = z.object({
   language_code: z.string().nullable().optional(),
 });
 
-/** App language → Sarvam mode + language_code (VOICE_PIPELINE §2). */
+/**
+ * App language → Sarvam mode + language_code (VOICE_PIPELINE §2). The language is always
+ * auto-detected ("unknown"): people often answer in English with the app in Hindi, and vice versa.
+ */
 export function sttParams(lang: AppLanguage): { mode: string; languageCode: string } {
   if (lang === 'hinglish') return { mode: 'codemix', languageCode: 'unknown' };
-  if (lang === 'hi') return { mode: 'transcribe', languageCode: 'hi-IN' };
-  return { mode: 'transcribe', languageCode: 'en-IN' };
+  return { mode: 'transcribe', languageCode: 'unknown' };
 }
 
 export function cleanTranscript(text: string): { transcript: string; unclear: boolean } {
@@ -68,7 +71,12 @@ async function sarvamTranscribe(
 export async function transcribe(
   wav: Uint8Array,
   lang: AppLanguage,
-): Promise<{ transcript: string; detectedLanguage: string | null; unclear: boolean }> {
+): Promise<{
+  transcript: string;
+  detectedLanguage: string | null;
+  spokenLanguage: AppLanguage | null;
+  unclear: boolean;
+}> {
   const env = voiceEnv('STT_FAILED');
   const order = sttOrder(env);
   if (order.length === 0) {
@@ -80,13 +88,15 @@ export async function transcribe(
     try {
       const out =
         provider === 'groq' && env.GROQ_API_KEY
-          ? {
-              text: await groqTranscribe(wav, lang, { apiKey: env.GROQ_API_KEY, model: env.GROQ_STT_MODEL }),
-              language: null,
-            }
+          ? await groqTranscribe(wav, lang, { apiKey: env.GROQ_API_KEY, model: env.GROQ_STT_MODEL })
           : await sarvamTranscribe(wav, lang, env.SARVAM_STT_MODEL);
       const { transcript, unclear } = cleanTranscript(out.text);
-      return { transcript, detectedLanguage: out.language, unclear };
+      return {
+        transcript,
+        detectedLanguage: out.language,
+        spokenLanguage: unclear ? null : spokenLanguage(transcript, out.language),
+        unclear,
+      };
     } catch (e) {
       lastError = e;
       log.warn('stt_provider_failed', { provider });

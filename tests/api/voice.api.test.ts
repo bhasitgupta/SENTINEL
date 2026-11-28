@@ -22,6 +22,7 @@ describe('POST /api/transcribe', () => {
     expect(body).toEqual({
       transcript: 'CBI wale ne video call kiya',
       detectedLanguage: 'hi-IN',
+      spokenLanguage: 'hinglish',
       unclear: false,
       durationMs: 5000,
     });
@@ -59,7 +60,7 @@ describe('POST /api/transcribe', () => {
     expect(calls['speech-to-text']).toBe(2);
   });
 
-  it('A4b: Groq-only config → Whisper with hi + Hinglish prompt, no Sarvam call', async () => {
+  it('A4b: Groq-only config → Whisper auto-detects language with a Hinglish prompt, no Sarvam call', async () => {
     const { resetEnvCache } = await import('@/lib/env');
     vi.stubEnv('SARVAM_API_KEY', '');
     vi.stubEnv('GROQ_API_KEY', 'gsk_test_1234567890');
@@ -68,17 +69,68 @@ describe('POST /api/transcribe', () => {
     const { calls } = stubFetch({
       'audio/transcriptions': ({ body }) => {
         sent = body as FormData;
-        return Response.json({ text: 'CBI wale ne video call kiya' });
+        return Response.json({ text: 'CBI wale ne video call kiya', language: 'hindi' });
       },
     });
     const res = await transcribe(await audioReq(wav(3)), ctx);
     expect(res.status).toBe(200);
-    expect((await res.json()).transcript).toBe('CBI wale ne video call kiya');
+    const body = await res.json();
+    expect(body.transcript).toBe('CBI wale ne video call kiya');
+    expect(body.spokenLanguage).toBe('hinglish');
     expect(calls['audio/transcriptions']).toBe(1);
     const form = sent as FormData | null;
     expect(form?.get('model')).toBe('whisper-large-v3');
-    expect(form?.get('language')).toBe('hi');
+    expect(form?.get('language')).toBeNull();
+    expect(form?.get('response_format')).toBe('verbose_json');
     expect(String(form?.get('prompt'))).toMatch(/OTP/);
+  });
+
+  it('A4e: English spoken with the app in Hinglish → spokenLanguage en', async () => {
+    const { resetEnvCache } = await import('@/lib/env');
+    vi.stubEnv('SARVAM_API_KEY', '');
+    vi.stubEnv('GROQ_API_KEY', 'gsk_test_1234567890');
+    resetEnvCache();
+    stubFetch({
+      'audio/transcriptions': () =>
+        Response.json({ text: 'A man from my bank asked for the OTP on my phone.', language: 'english' }),
+    });
+    const body = await (await transcribe(await audioReq(wav(3)), ctx)).json();
+    expect(body.spokenLanguage).toBe('en');
+  });
+
+  it('A4f: Urdu-script result → retried once with Hindi forced', async () => {
+    const { resetEnvCache } = await import('@/lib/env');
+    vi.stubEnv('SARVAM_API_KEY', '');
+    vi.stubEnv('GROQ_API_KEY', 'gsk_test_1234567890');
+    resetEnvCache();
+    const forced: Array<string | null> = [];
+    const { calls } = stubFetch({
+      'audio/transcriptions': ({ body }) => {
+        const lang = (body as FormData).get('language');
+        forced.push(typeof lang === 'string' ? lang : null);
+        return lang
+          ? Response.json({ text: 'बैंक वाले ने ओटीपी मांगा', language: 'hindi' })
+          : Response.json({ text: 'بینک والے نے او ٹی پی مانگا', language: 'urdu' });
+      },
+    });
+    const body = await (await transcribe(await audioReq(wav(3)), ctx)).json();
+    expect(calls['audio/transcriptions']).toBe(2);
+    expect(forced).toEqual([null, 'hi']);
+    expect(body.transcript).toBe('बैंक वाले ने ओटीपी मांगा');
+    expect(body.spokenLanguage).toBe('hi');
+  });
+
+  it('A4g: Whisper silence hallucination → unclear', async () => {
+    const { resetEnvCache } = await import('@/lib/env');
+    vi.stubEnv('SARVAM_API_KEY', '');
+    vi.stubEnv('GROQ_API_KEY', 'gsk_test_1234567890');
+    resetEnvCache();
+    stubFetch({
+      'audio/transcriptions': () => Response.json({ text: 'Thank you for watching!', language: 'english' }),
+    });
+    const body = await (await transcribe(await audioReq(wav(3)), ctx)).json();
+    expect(body.unclear).toBe(true);
+    expect(body.spokenLanguage).toBeNull();
   });
 
   it('A4c: Sarvam fails → falls back to Groq', async () => {

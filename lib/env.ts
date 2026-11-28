@@ -9,7 +9,8 @@ const EnvSchema = z.object({
   SARVAM_API_KEY: opt(z.string().min(10).optional()),
   SARVAM_STT_MODEL: opt(z.string().min(1).default('saaras:v3')),
   SARVAM_TTS_MODEL: opt(z.string().min(1).default('bulbul:v3')),
-  SARVAM_TTS_SPEAKER: opt(z.string().min(1).optional()),
+  // Female Indian voice by default (bulbul:v3's own default, shubh, is male).
+  SARVAM_TTS_SPEAKER: opt(z.string().min(1).default('priya')),
   SARVAM_TTS_PACE: opt(z.coerce.number().min(0.5).max(2).default(0.9)),
   LLM_BASE_URL: z.url({ protocol: /^https?$/ }),
   LLM_API_KEY: z.string().min(10),

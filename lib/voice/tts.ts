@@ -61,9 +61,11 @@ async function callTts(speakable: string, lang: AppLanguage): Promise<string> {
         text: speakable,
         language_code: ttsLanguageCode(lang),
         model: env.SARVAM_TTS_MODEL,
-        ...(env.SARVAM_TTS_SPEAKER ? { speaker: env.SARVAM_TTS_SPEAKER } : {}),
+        speaker: env.SARVAM_TTS_SPEAKER,
         pace: env.SARVAM_TTS_PACE,
         speech_sample_rate: 22050,
+        // Sarvam's own text normalisation for mixed Hindi/English, numbers and abbreviations.
+        enable_preprocessing: true,
       }),
   });
   const parsed = TtsResponse.safeParse(raw);
@@ -91,9 +93,7 @@ export async function synthesize(
   const speakable = toSpeakable(text, lang);
   if (!speakable) throw new ApiError('VALIDATION_ERROR', { message: 'Nothing to speak' });
   const key = createHash('sha1')
-    .update(
-      `${env.SARVAM_TTS_MODEL}|${env.SARVAM_TTS_SPEAKER ?? ''}|${env.SARVAM_TTS_PACE}|${lang}|${speakable}`,
-    )
+    .update(`${env.SARVAM_TTS_MODEL}|${env.SARVAM_TTS_SPEAKER}|${env.SARVAM_TTS_PACE}|${lang}|${speakable}`)
     .digest('hex');
 
   const hit = cacheGet(key);

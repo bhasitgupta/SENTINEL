@@ -21,8 +21,8 @@ const MAX_MS = 25_000;
 
 /** Home screen: orchestrates every talk-flow screen from the conversation state (S1–S6). */
 export function TalkFlow(): ReactNode {
-  const { lang, s } = useApp();
-  const c = useConversation(lang);
+  const { lang, s, setLang } = useApp();
+  const c = useConversation(lang, setLang);
   const { family } = useFamily();
   const [sheet, setSheet] = useState<'none' | 'keyboard' | 'sample'>('none');
   const endRef = useRef<HTMLDivElement>(null);

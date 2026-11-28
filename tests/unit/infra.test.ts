@@ -43,7 +43,7 @@ describe('env', () => {
     vi.stubEnv('SARVAM_TTS_SPEAKER', '');
     const env = getEnv();
     expect(env.SUPABASE_URL).toBeUndefined();
-    expect(env.SARVAM_TTS_SPEAKER).toBeUndefined();
+    expect(env.SARVAM_TTS_SPEAKER).toBe('priya');
     expect(env.SARVAM_STT_MODEL).toBe('saaras:v3');
     expect(env.RATE_LIMIT_PER_MIN).toBe(30);
   });

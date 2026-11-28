@@ -39,7 +39,8 @@ Every verdict ends with the national cyber-crime helpline **1930**. From the ver
 
 ## Features
 
-- **Voice in, voice out.** Speech-to-text with Sarvam `saaras:v3` or Groq Whisper `whisper-large-v3` (each falls back to the other), spoken answers with Sarvam `bulbul:v3`, and the browser's own voice as a last resort.
+- **Voice in, voice out.** Speech-to-text with Sarvam `saaras:v3` or Groq Whisper `whisper-large-v3` (each falls back to the other) that detects whether you spoke English or Hindi; answers spoken by a natural Indian female voice (Sarvam `bulbul:v3`, speaker `priya`), with the device's best natural female voice as a fallback.
+- **Follows your language.** Speak English with the app in Hindi (or the other way round) and Sentinel answers in the language you spoke.
 - **Built for older users.** Text never below 20 px, touch targets at least 56 px, one action per screen, risk shown by colour, icon _and_ word, screen-reader announcements for everything spoken.
 - **Conversation, not a form.** Up to two follow-up questions, a read-back ("CBI ne paise maange. Sahi hai?") and yes/no by voice or tap.
 - **Family in one tap.** Save up to three family contacts; the verdict screen calls them or sends a prefilled WhatsApp alert.

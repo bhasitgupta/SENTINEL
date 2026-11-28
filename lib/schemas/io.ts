@@ -9,6 +9,8 @@ export const MAX_AUDIO_MS = 29_000;
 export const TranscribeResponse = z.object({
   transcript: z.string(),
   detectedLanguage: z.string().nullable(),
+  /** The app language the person actually spoke, when it can be told apart. */
+  spokenLanguage: AppLanguage.nullable().default(null),
   unclear: z.boolean(),
   durationMs: z.number().int().nonnegative(),
 });

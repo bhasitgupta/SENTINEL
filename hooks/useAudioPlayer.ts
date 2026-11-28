@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppLanguage } from '@/lib/schemas/common';
 import { encodeWav } from '@/lib/client/wav';
+import { pickVoice, speechChunks } from '@/lib/client/voices';
 
 /**
  * Single shared <audio> element with an autoplay unlock on the first tap (VOICE_PIPELINE §5),
@@ -12,7 +13,7 @@ export function useAudioPlayer(): {
   isPlaying: boolean;
   unlock: () => void;
   play: (base64: string, mime: string) => Promise<void>;
-  speakFallback: (text: string, lang: AppLanguage) => Promise<void>;
+  speakFallback: (text: string, lang: AppLanguage, romanText?: string) => Promise<void>;
   stop: () => void;
 } {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -20,6 +21,23 @@ export function useAudioPlayer(): {
   const doneRef = useRef<(() => void) | null>(null);
   const unlockedRef = useRef(false);
   const [isPlaying, setPlaying] = useState(false);
+  // Browsers load their voice list asynchronously; keep the latest list for the fallback.
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+
+  useEffect(() => {
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+    if (!synth) return;
+    const load = (): void => {
+      try {
+        voicesRef.current = synth.getVoices();
+      } catch {
+        voicesRef.current = [];
+      }
+    };
+    load();
+    synth.addEventListener?.('voiceschanged', load);
+    return () => synth.removeEventListener?.('voiceschanged', load);
+  }, []);
 
   const getAudio = useCallback((): HTMLAudioElement => {
     if (!audioRef.current) {
@@ -125,29 +143,49 @@ export function useAudioPlayer(): {
   );
 
   const speakFallback = useCallback(
-    (text: string, lang: AppLanguage): Promise<void> =>
+    (text: string, lang: AppLanguage, romanText?: string): Promise<void> =>
       new Promise<void>((resolve) => {
         const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
         if (!synth) {
           resolve();
           return;
         }
+        const voices = voicesRef.current.length ? voicesRef.current : synth.getVoices();
+        // Natural female voice for the language (Edge "Natural", Google, Apple), never the first robotic one.
+        let voice = pickVoice(voices, lang);
+        let spoken = text;
+        if (!voice && lang !== 'en') {
+          // No Hindi voice on this device: an English voice cannot read Devanagari, so read the Roman
+          // (Hinglish) text with the best English voice instead, or stay silent (the screen shows it).
+          const roman = romanText && !/[\u0900-\u097F]/.test(romanText) ? romanText : null;
+          voice = roman ? pickVoice(voices, 'en') : null;
+          spoken = roman ?? '';
+        }
+        const chunks = speechChunks(spoken);
+        if (chunks.length === 0) {
+          resolve();
+          return;
+        }
         stop();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = lang === 'en' ? 'en-IN' : 'hi-IN';
-        u.rate = 0.9;
-        const voice = synth.getVoices().find((v) => v.lang === u.lang);
-        if (voice) u.voice = voice;
         doneRef.current = resolve;
-        u.onend = finish;
-        u.onerror = finish;
-        // ~12 chars/s at rate 0.9, plus margin; some browsers never fire onend.
+        chunks.forEach((chunk, i) => {
+          const u = new SpeechSynthesisUtterance(chunk);
+          u.lang = voice?.lang ?? (lang === 'en' ? 'en-IN' : 'hi-IN');
+          if (voice) u.voice = voice;
+          u.rate = 0.92;
+          u.pitch = 1;
+          if (i === chunks.length - 1) {
+            u.onend = finish;
+            u.onerror = finish;
+          }
+          synth.speak(u);
+        });
+        // ~12 chars/s at this rate, plus margin; some browsers never fire onend.
         arm((text.length / 12) * 1000 + 2500, () => {
           synth.cancel();
           finish();
         });
         setPlaying(true);
-        synth.speak(u);
       }),
     [arm, finish, stop],
   );
