@@ -115,8 +115,7 @@ supabase/       Database migration with row-level security
 tests/          Unit, API, component and end-to-end tests
 eval/           30 labelled scam / genuine cases for live evaluation
 docs/           Product, design and engineering specifications
-android/, ios/  Native app projects (Capacitor)
-mobile/www/     Offline screen bundled into the native app
+android/, ios/  Native app projects (Capacitor); Android guard in android/app/src/main/java/.../guard
 ```
 
 ## Quality
@@ -128,13 +127,17 @@ mobile/www/     Offline screen bundled into the native app
 
 ## Mobile app (Android and iOS)
 
-Sentinel is built for phones first, and also ships as a native app made with [Capacitor](https://capacitorjs.com):
+Sentinel is built for phones first and ships as a real native app (Capacitor 8, projects in `android/` and `ios/`, app id `app.sentinel.pehlepoocho`):
 
-- **Android** project in `android/`, **iOS** project in `ios/` (app id `app.sentinel.pehlepoocho`).
-- The app opens the live Sentinel service, so every API key stays on the server and nothing secret is inside the app.
-- Microphone permission is requested the first time you tap the mic; tapping 1930 opens the phone dialer and family alerts open WhatsApp.
-- Native icon and splash screen in the Sentinel colours, a status bar that matches the app, and a friendly offline screen with a 1930 call button when there is no internet.
-- Every push builds an installable Android APK in GitHub Actions (`android` workflow, artifact `Sentinel-android-apk`). The iOS project opens in Xcode on a Mac.
+- **Its own interface inside the app.** The screens are bundled into the app; only the AI calls go to the Sentinel API, so every key stays on the server.
+- **The phone's own voice.** Speech recognition and speech use the phone's Google (Android) or Apple (iOS) voices for Hindi, Hinglish and Indian English.
+- **Phone protection (Android).**
+  - _Message check_: every new SMS is checked on the phone; a scam (OTP or PIN request, money request, arrest threat, KYC/account-block threat, screen-share app, APK link and more) raises a notification. Normal bank OTP and debit alerts are ignored.
+  - _Inbox scan_: checks the last 30 days of messages and lists the suspicious ones with the reasons.
+  - _Call warning_: when a number that is not in your contacts calls, Sentinel shows a warning card over the call screen and a notification. It never blocks or listens to calls (no app can hear call audio); after the call, just tell Sentinel what was said.
+  - Message text never leaves the phone. Only when you tap "Ask Sentinel" is that one message sent for a full check.
+- **iPhone** gets the app and the phone voice; iOS does not allow any app to read SMS or watch calls.
+- Every push builds an installable Android APK in GitHub Actions (`android` workflow, artifact `Sentinel-android-apk`), with unit tests for the on-device fraud scorer. The iOS project opens in Xcode on a Mac.
 
 ## Deployment
 
