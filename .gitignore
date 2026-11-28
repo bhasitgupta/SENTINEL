@@ -40,3 +40,9 @@ eval/results*.json
 *.jks
 *.keystore
 android/keystore.properties
+
+# mobile build outputs
+*.apk
+*.aab
+*.ipa
+mobile-builds/
