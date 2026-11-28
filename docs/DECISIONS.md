@@ -32,3 +32,5 @@ One line per decision: date · decision · why. Claude Code appends here wheneve
 | 2026-11-27 | Free-tier 8K tokens/min: LLM 429 falls back to the rule engine (never low); eval gets `EVAL_DELAY_MS` / `EVAL_LIMIT` | Demo keeps working under rate limits; eval can run on a free key |
 | 2026-11-28 | Product renamed AskFirst to Sentinel; "Pehle Poocho" kept as the Hindi tagline | Owner choice |
 | 2026-11-28 | New mark: burgundy shield guarding a white voice waveform (lib/brandMark.ts shared by logo, favicon, PWA icons) | One geometry source; reads at 16 px; says "guard" and "voice" at once |
+| 2026-11-28 | Self-host fonts with Fontsource instead of `next/font/google` | Google Fonts sometimes returns extension-less font URLs that crash the next/font loader (Vercel and CI builds failed); bundling also removes a third-party request |
+| 2026-11-28 | `engines.node` pinned to `24.x` | Matches Docker and CI; stops Vercel auto-upgrading Node majors |

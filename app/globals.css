@@ -29,8 +29,8 @@
   --color-low: #4ade80;
   --color-low-bg: #052012;
 
-  --font-sans: var(--font-noto), var(--font-noto-deva), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-tiro), var(--font-noto-deva), Georgia, serif;
+  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', Georgia, serif;
 
   --radius-card: 1.25rem;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

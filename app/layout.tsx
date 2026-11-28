@@ -1,32 +1,23 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
-import { Noto_Sans, Noto_Sans_Devanagari, Tiro_Devanagari_Hindi } from 'next/font/google';
 import { AppLanguage } from '@/lib/schemas/common';
 import { AppProvider } from '@/components/providers/AppProvider';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
+// Self-hosted fonts (Fontsource, SIL OFL). Bundled at build time: no request to Google Fonts,
+// so builds are deterministic and visitors' IPs are never sent to a third party.
+import '@fontsource/noto-sans/latin-400.css';
+import '@fontsource/noto-sans/latin-600.css';
+import '@fontsource/noto-sans/latin-800.css';
+import '@fontsource/noto-sans/latin-ext-400.css';
+import '@fontsource/noto-sans/latin-ext-600.css';
+import '@fontsource/noto-sans/latin-ext-800.css';
+import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+import '@fontsource/noto-sans-devanagari/devanagari-600.css';
+import '@fontsource/noto-sans-devanagari/devanagari-800.css';
+import '@fontsource/tiro-devanagari-hindi/latin-400.css';
+import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
 import './globals.css';
-
-const noto = Noto_Sans({
-  subsets: ['latin'],
-  weight: ['400', '600', '800'],
-  variable: '--font-noto',
-  display: 'swap',
-});
-const notoDeva = Noto_Sans_Devanagari({
-  subsets: ['devanagari'],
-  weight: ['400', '600', '800'],
-  variable: '--font-noto-deva',
-  display: 'swap',
-});
-
-// Display face: an Indian print serif (Latin + Devanagari) for headlines and verdicts.
-const tiro = Tiro_Devanagari_Hindi({
-  subsets: ['latin', 'devanagari'],
-  weight: '400',
-  variable: '--font-tiro',
-  display: 'swap',
-});
 
 const appUrl = process.env.APP_URL?.startsWith('http') ? process.env.APP_URL : 'http://localhost:3000';
 
@@ -59,10 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
   const consent = jar.get('af_consent')?.value === '1';
 
   return (
-    <html
-      lang={lang === 'en' ? 'en' : 'hi'}
-      className={`${noto.variable} ${notoDeva.variable} ${tiro.variable}`}
-    >
+    <html lang={lang === 'en' ? 'en' : 'hi'}>
       <body>
         <AppProvider initialLang={lang} initialConsent={consent}>
           <SmoothScroll />
